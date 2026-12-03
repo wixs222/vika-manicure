@@ -3,23 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nails Studio — Онлайн-запись на маникюр</title>
+  <title>Nails Studio — Запись на маникюр</title>
   <style>
-    :root {
-      --bg: radial-gradient(circle at top left, #ffeef5 0%, #f8f3ff 48%, #f3f4f6 100%);
-      --card: #ffffff;
-      --ink: #1e1b24;
-      --muted: #6b6775;
-      --rose: #d6336c;
-      --rose-dark: #b51f54;
-      --rose-soft: #fff0f6;
-      --line: #f1e6ec;
-      --ok-bg: #dcfce7;
-      --ok-ink: #166534;
-      --err-bg: #ffe4e6;
-      --err-ink: #9f1239;
-    }
-
     * {
       box-sizing: border-box;
       margin: 0;
@@ -29,200 +14,160 @@
 
     body {
       min-height: 100vh;
-      background: var(--bg);
-      color: var(--ink);
-      padding-bottom: 48px;
+      background: linear-gradient(145deg, #fff0f6 0%, #f7f2ff 55%, #f3f4f6 100%);
+      color: #1f1b24;
+      padding: 20px 16px 48px;
     }
 
-    .topbar {
-      max-width: 860px;
+    .wrap {
+      max-width: 500px;
       margin: 0 auto;
-      padding: 22px 20px 10px;
+    }
+
+    .header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
+      margin-bottom: 18px;
       flex-wrap: wrap;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .brand-mark {
-      width: 42px;
-      height: 42px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, #f472b6, #d6336c);
-      color: #fff;
-      display: grid;
-      place-items: center;
-      font-size: 19px;
-      box-shadow: 0 8px 18px rgba(214, 51, 108, 0.25);
-    }
-
-    .brand-name {
-      font-size: 20px;
+    .title-block h1 {
+      font-size: 22px;
       font-weight: 800;
-      letter-spacing: -0.02em;
+      color: #c2255c;
     }
 
-    .brand-caption {
-      font-size: 12px;
-      color: var(--muted);
+    .title-block p {
+      font-size: 13px;
+      color: #6b6775;
+      margin-top: 2px;
     }
 
-    .nav {
-      display: flex;
-      gap: 8px;
-    }
-
-    .nav a {
+    .top-link {
       text-decoration: none;
-      padding: 9px 15px;
-      border-radius: 999px;
+      background: #ffffff;
+      color: #374151;
+      border: 1px solid #e5dce2;
+      padding: 9px 14px;
+      border-radius: 12px;
       font-size: 13px;
       font-weight: 700;
-      transition: 0.2s ease;
     }
 
-    .nav a.primary {
-      background: var(--rose);
-      color: #fff;
-      box-shadow: 0 6px 14px rgba(214, 51, 108, 0.22);
+    .top-link:hover {
+      background: #fdf7fa;
     }
 
-    .nav a.ghost {
-      background: rgba(255, 255, 255, 0.85);
-      color: var(--ink);
-      border: 1px solid #e7dde3;
+    .card {
+      background: #ffffff;
+      border: 1px solid #f0e2e9;
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: 0 14px 36px rgba(130, 35, 78, 0.08);
     }
 
-    .nav a.ghost:hover {
-      background: #fff;
-    }
-
-    .container {
-      max-width: 480px;
-      margin: 14px auto 0;
-      padding: 0 16px;
-    }
-
-    .panel {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 24px;
-      padding: 26px 24px;
-      box-shadow: 0 18px 42px rgba(96, 36, 67, 0.08);
-    }
-
-    .switcher {
+    .tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      background: var(--rose-soft);
-      padding: 5px;
-      border-radius: 16px;
-      margin-bottom: 20px;
+      gap: 8px;
+      margin-bottom: 18px;
     }
 
-    .switcher button {
-      border: none;
-      background: transparent;
+    .tab-btn {
       padding: 11px;
       border-radius: 12px;
+      border: 1px solid #f1d4e0;
+      background: #fff7fa;
+      color: #6b6775;
       font-size: 14px;
       font-weight: 700;
-      color: var(--muted);
       cursor: pointer;
-      transition: 0.2s ease;
     }
 
-    .switcher button.active {
-      background: #fff;
-      color: var(--rose);
-      box-shadow: 0 4px 12px rgba(214, 51, 108, 0.12);
+    .tab-btn.active {
+      background: #d6336c;
+      border-color: #d6336c;
+      color: #ffffff;
     }
 
-    .notice {
+    .msg {
       display: none;
       padding: 12px 14px;
-      border-radius: 14px;
+      border-radius: 12px;
       font-size: 14px;
-      line-height: 1.45;
-      margin-bottom: 18px;
       font-weight: 600;
+      margin-bottom: 16px;
+      line-height: 1.4;
     }
 
-    .notice.show { display: block; }
-    .notice.ok { background: var(--ok-bg); color: var(--ok-ink); }
-    .notice.err { background: var(--err-bg); color: var(--err-ink); }
+    .msg.show { display: block; }
+    .msg.ok { background: #dcfce7; color: #166534; }
+    .msg.err { background: #ffe4e6; color: #9f1239; }
 
     .field {
-      margin-bottom: 16px;
+      margin-bottom: 15px;
     }
 
     label {
       display: block;
       font-size: 13px;
       font-weight: 700;
-      color: #383242;
-      margin-bottom: 7px;
+      color: #374151;
+      margin-bottom: 6px;
     }
 
     input, select {
       width: 100%;
-      padding: 12px 14px;
-      border-radius: 13px;
-      border: 1px solid #e5dce2;
-      background: #fff;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1px solid #dcd3d9;
       font-size: 15px;
-      color: var(--ink);
-      outline: none;
-      transition: border-color 0.2s, box-shadow 0.2s;
+      color: #1f1b24;
+      background: #fff;
     }
 
     input:focus, select:focus {
-      border-color: var(--rose);
-      box-shadow: 0 0 0 4px rgba(214, 51, 108, 0.1);
+      outline: none;
+      border-color: #d6336c;
+      box-shadow: 0 0 0 3px rgba(214, 51, 108, 0.12);
     }
 
-    .helper {
-      font-size: 12px;color: var(--muted);
-      margin-top: 6px;
+    .note {
+      font-size: 12px;
+      color: #6b6775;
+      margin-top: 5px;
     }
 
-    .btn-main {
+    .btn-pink {
       width: 100%;
-      padding: 14px;
+      padding: 13px;
       border: none;
-      border-radius: 14px;
-      background: linear-gradient(135deg, #ec4899, #d6336c);
-      color: #fff;
+      border-radius: 12px;
+      background: #d6336c;
+      color: #ffffff;
       font-size: 15px;
       font-weight: 700;
       cursor: pointer;
-      margin-top: 6px;
-      box-shadow: 0 10px 20px rgba(214, 51, 108, 0.24);
-      transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+      margin-top: 4px;
     }
 
-    .btn-main:hover:not(:disabled) {
-      transform: translateY(-1px);
-      box-shadow: 0 12px 24px rgba(214, 51, 108, 0.3);
+    .btn-pink:hover {
+      background: #b51f54;
     }
 
-    .btn-main:disabled {
+    .btn-pink:disabled {
       opacity: 0.65;
       cursor: not-allowed;
     }
 
-    .hidden { display: none; }
+    .hidden {
+      display: none;
+    }
 
-    .records {
-      margin-top: 20px;
+    .my-list {
+      margin-top: 18px;
       display: flex;
       flex-direction: column;
       gap: 12px;
@@ -230,306 +175,180 @@
 
     .empty {
       text-align: center;
-      padding: 22px 14px;
-      border-radius: 16px;
+      padding: 20px 12px;
+      border-radius: 14px;
       background: #fdf7fa;
-      border: 1px dashed #f0cddc;
-      color: var(--muted);
+      border: 1px dashed #ecc8d8;
+      color: #6b6775;
       font-size: 14px;
     }
 
-    .record-card {
-      border: 1px solid var(--line);
+    .item {
+      border: 1px solid #eee3e9;
+      border-radius: 14px;
+      padding: 14px;
       background: #fffdfd;
-      border-radius: 16px;
-      padding: 14px 16px;
     }
 
-    .record-head {
+    .item-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      margin-bottom: 8px;
+      gap: 8px;
+      margin-bottom: 6px;
     }
 
-    .record-title {
+    .item-title {
       font-size: 15px;
       font-weight: 700;
     }
 
-    .tag {
+    .badge {
       font-size: 12px;
       font-weight: 700;
-      padding: 4px 10px;
+      padding: 3px 9px;
       border-radius: 999px;
-      white-space: nowrap;
     }
 
-    .tag.active { background: var(--ok-bg); color: var(--ok-ink); }
-    .tag.cancelled { background: var(--err-bg); color: var(--err-ink); }
+    .badge.ok { background: #dcfce7; color:534; }
+    .badge.off { background: #fee2e2; color: #991b1b; }
 
-    .record-meta {
+    .item-info {
       font-size: 13px;
-      color: #4b4656;
-      line-height: 1.55;
+      color: #4b5563;
+      line-height: 1.5;
     }
 
-    .record-actions {
+    .item-btns {
       display: flex;
       gap: 8px;
-      margin-top: 12px;
+      margin-top: 10px;
       flex-wrap: wrap;
     }
 
-    .btn-soft-cancel {
-      padding: 8px 12px;
-      border-radius: 10px;
+    .btn-cancel {
+      padding: 7px 11px;
+      border-radius: 9px;
       border: 1px solid #fda4af;
       background: #fff;
       color: #be123c;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
     }
 
-    .btn-soft-cancel:hover {
-      background: #fff1f2;
-    }
-
-    .btn-delete-record {
-      padding: 8px 12px;
-      border-radius: 10px;
-      border: 1px solid #e5e7eb;
+    .btn-del {
+      padding: 7px 11px;
+      border-radius: 9px;
+      border: 1px solid #d1d5db;
       background: #f9fafb;
-      color: #4b5563;
-      font-size: 13px;
-      font-weight: 600;
+      color: #374151;
+      font-size: 12px;
+      font-weight: 700;
       cursor: pointer;
-    }
-
-    .btn-delete-record:hover {
-      background: #f3f4f6;
     }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand">
-      <div class="brand-mark">✦</div>
-      <div>
-        <div class="brand-name">Nails Studio</div>
-        <div class="brand-caption">Запись к мастеру и управление визитами</div>
+  <div class="wrap">
+    <div class="header">
+      <div class="title-block">
+        <h1>Nails Studio</h1>
+        <p>Запись к мастеру и просмотр ваших визитов</p>
       </div>
+      <a class="top-link" href="/master.html">Кабинет мастера</a>
     </div>
 
-    <nav class="nav">
-      <a href="/" class="primary">Записаться</a>
-      <a href="/master.html" class="ghost">Кабинет мастера</a>
-    </nav>
-  </header>
-
-  <main class="container">
-    <section class="panel">
-      <div class="switcher">
-        <button type="button" id="tabCreate" class="active" onclick="switchMode('create')">Новая запись</button>
-        <button type="button" id="tabMine" onclick="switchMode('mine')">Мои записи</button>
+    <div class="card">
+      <div class="tabs">
+        <button type="button" id="tabBook" class="tab-btn active">Записаться</button>
+        <button type="button" id="tabMy" class="tab-btn">Мои записи</button>
       </div>
 
-      <div id="noticeBox" class="notice"></div>
+      <div id="msgBox" class="msg"></div>
 
-      <!-- Форма записи -->
-      <form id="createForm" novalidate>
+      <!-- Вкладка 1: Запись -->
+      <form id="bookForm">
         <div class="field">
-          <label for="fullName">Ваше имя</label>
-          <input type="text" id="fullName" placeholder="Например, Виктория" required />
+          <label for="nameInput">Ваше имя</label>
+          <input type="text" id="nameInput" placeholder="Виктория" required />
         </div>
 
         <div class="field">
           <label for="phoneInput">Номер телефона</label>
           <input type="tel" id="phoneInput" placeholder="+7 (999) 123-45-67" required />
-          <div class="helper">Нужен для подтверждения и поиска записей</div>
         </div>
 
         <div class="field">
           <label for="serviceSelect">Услуга</label>
           <select id="serviceSelect" required>
-            <option value="1">Маникюр с покрытием — 1600 ₽</option>
-            <option value="2">Наращивание ногтей — 2300 ₽</option>
-            <option val}
-      if (digits.length < 11) {
-        return showNotice('Введите номер телефона полностью.', 'err');
-      }
-      if (!service_id) {
-        return showNotice('Выберите услугу.', 'err');
-      }
-      if (!datetime || new Date(datetime) <= new Date()) {
-        return showNotice('Нельзя выбрать прошедшее время.', 'err');
-      }
-
-      createBtn.disabled = true;
-      createBtn.textContent = 'Сохраняем...';
-
-      try {
-        const res = await fetch('/api/appointments', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ full_name, phone, service_id, datetime })
-        });
-        const data = await res.json().catch(() => ({}));
-
-        if (!res.ok) {
-          return showNotice(data.error || 'Не удалось создать запись.', 'err');
-        }
-
-        showNotice('Запись успешно создана! Вы можете посмотреть её во вкладке «Мои записи».', 'ok');
-        searchPhoneInput.value = phone;
-        createForm.reset();
-        refreshMinSlot();
-      } catch (_) {
-        showNotice('Ошибка соединения с сервером.', 'err');
-      } finally {
-        createBtn.disabled = false;
-        createBtn.textContent = 'Записаться';
-      }
-    });
-
-    function renderRecords(rows) {
-      if (!Array.isArray(rows) || rows.length === 0) {
-        recordsList.innerHTML = '<div class="empty">Записей по этому номеру пока нет</div>';
-        return;
-      }
-
-      recordsList.innerHTML = rows.map(r => {
-        const dateText = r.appointment_date
-          ? new Date(r.appointment_date).toLocaleDateString('ru-RU')
-          : '—';
-        const timeText = r.appointment_time
-          ? String(r.appointment_time).slice(0, 5)
-          : '—';
-        const isCancelled = r.status === 'cancelled';
-
-        return `
-          <div class="record-card">
-            <div class="record-head">
-              <div class="record-title">${r.service_title || 'Услуга'}</div>
-              <span class="tag ${isCancelled ? 'cancelled' : 'active'}">
-                ${isCancelled ? 'Отменена' : 'Запланирована'}
-              </span>
-            </div>
-            <div class="record-meta">
-              <div>📅 ${dateText} в ${timeText}${r.price ? ` • ${r.price} ₽` : ''}</div>
-              <div>👤 ${r.full_name || ''} • 📱 ${r.phone || ''}</div>
-            </div>
-            <div class="record-actions">
-              ${!isCancelled && r.id
-                ? `<button type="button" class="btn-soft-cancel" onclick="cancelRecord(${r.id})">Отменить запись</button>`
-                : ''}
-              ${r.id
-                ? `<button type="button" class="btn-delete-record" onclick="deleteRecord(${r.id})">Удалить</button>`
-                : ''}
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    async function loadRecords() {
-      clearNotice();
-      const phone = searchPhoneInput.value.trim();
-      if (phone.replace(/\D/g, '').length < 10) {
-        return showNotice('Введите номер телефона для поиска.', 'err');
-      }
-
-      recordsList.innerHTML = '<div class="empty">Загрузка записей...</div>';
-
-      try {
-        const res = await fetch(`/api/appointments/by-phone?phone=${encodeURIComponent(phone)}`);
-        const data = await res.json().catch(() => ({}));
-
-        if (!res.ok) {
-          recordsList.innerHTML = '<div class="empty">Не удалось загрузить записи</div>';
-          return showNotice(data.error || 'Ошибка при загрузке записей.', 'err');
-        }
-
-        renderRecords(data);
-      } catch (_) {
-        recordsList.innerHTML = '<div class="empty">Ошибка соединения с сервером</div>';
-        showNotice('Ошибка связи с сервером.', 'err');
-      }
-    }
-
-    async function cancelRecord(id) {
-      clearNotice();
-      if (!confirm('Отменить эту запись?')) return;
-
-      try {
-        const res = await fetch(`/api/appointments/${id}/cancel`, { method: 'PATCH' });
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok) {
-          return showNotice(data.error || 'Не удалось отменить запись.', 'err');
-        }
-        showNotice('Зue="3">Снятие + гигиенический маникюр — 1100 ₽</option>
+            <option value="1">Маникюр с покрытием — 1500 ₽</option>
+            <option value="2">Наращивание ногтей — 2200 ₽</option>
+            <option value="3">Снятие + гигиенический маникюр — 1000 ₽</option>
           </select>
         </div>
 
         <div class="field">
-          <label for="slotInput">Дата и время</label>
-          <input type="datetime-local" id="slotInput" required />
-          <div class="helper">Прошедшее время и занятые слоты недоступны</div>
+          <label for="dtInput">Дата и время</label>
+          <input type="datetime-local" id="dtInput" required />
+          <div class="note">На прошедшее время записаться нельзя</div>
         </div>
 
-        <button type="submit" class="btn-main" id="createBtn">Записаться</button>
+        <button type="submit" id="submitBtn" class="btn-pink">Записаться</button>
       </form>
 
-      <!-- Поиск и отмена/удаление записей -->
-      <div id="minePanel" class="hidden">
+      <!-- Вкладка 2: Мои записи -->
+      <div id="mySection" class="hidden">
         <div class="field">
-          <label for="searchPhoneInput">Номер телефона</label>
-          <input type="tel" id="searchPhoneInput" placeholder="+7 (999) 123-45-67" />
+          <label for="myPhoneInput">Введите номер телефона</label>
+          <input type="tel" id="myPhoneInput" placeholder="+7 (999) 123-45-67" />
         </div>
-
-        <button type="button" class="btn-main" onclick="loadRecords()">Найти записи</button>
-
-        <div id="recordsList" class="records">
-          <div class="empty">Введите номер телефона, чтобы посмотреть свои записи</div>
+        <button type="button" id="findBtn" class="btn-pink">Найти мои записи</button>
+        <div id="myList" class="my-list">
+          <div class="empty">Введите номер телефона и нажмите «Найти мои записи»</div>
         </div>
       </div>
-    </section>
-  </main>
+    </div>
+  </div>
 
   <script>
-    const noticeBox = document.getElementById('noticeBox');
-    const createForm = document.getElementById('createForm');
-    const fullNameInput = document.getElementById('fullName');
+    const tabBook = document.getElementById('tabBook');
+    const tabMy = document.getElementById('tabMy');
+    const bookForm = document.getElementById('bookForm');
+    const mySection = document.getElementById('mySection');
+    const msgBox = document.getElementById('msgBox');
+    const nameInput = document.getElementById('nameInput');
     const phoneInput = document.getElementById('phoneInput');
-    const searchPhoneInput = document.getElementById('searchPhoneInput');
+    const myPhoneInput = document.getElementById('myPhoneInput');
     const serviceSelect = document.getElementById('serviceSelect');
-    const slotInput = document.getElementById('slotInput');
-    const createBtn = document.getElementById('createBtn');
-    const recordsList = document.getElementById('recordsList');
+    const dtInput = document.getElementById('dtInput');
+    const submitBtn = document.getElementById('submitBtn');
+    const findBtn = document.getElementById('findBtn');
+    const myList = document.getElementById('myList');
 
-    function showNotice(text, type = 'err') {
-      noticeBox.textContent = text;
-      noticeBox.className = `notice show ${type}`;
+    let lastCreatedBooking = null;
+
+    function showMsg(text, type) {
+      msgBox.textContent = text;
+      msgBox.className = 'msg show ' + (type === 'ok' ? 'ok' : 'err');
     }
 
-    function clearNotice() {
-      noticeBox.textContent = '';
-      noticeBox.className = 'notice';
+    function hideMsg() {
+      msgBox.textContent = '';
+      msgBox.className = 'msg';
     }
 
-    function refreshMinSlot() {
+    function setMinDateTime() {
       const now = new Date();
       now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
-      slotInput.min = now.toISOString().slice(0, 16);
+      dtInput.min = now.toISOString().slice(0, 16);
     }
 
-    function maskPhone(input) {
-      input.addEventListener('input', () => {
-        let digits = input.value.replace(/\D/g, '');
+    function formatPhone(el) {
+      el.addEventListener('input', function () {
+        let digits = el.value.replace(/\D/g, '');
         if (!digits) {
-          input.value = '';
+          el.value = '';
           return;
         }
         if (digits[0] === '8' || digits[0] === '7') {
@@ -539,78 +358,242 @@
         }
         digits = digits.slice(0, 11);
 
-        let out = '+7';
-        if (digits.length > 1) out += ` (${digits.slice(1, 4)}`;
-        if (digits.length >= 4) out += `) ${digits.slice(4, 7)}`;
-        if (digits.length >= 7) out += `-${digits.slice(7, 9)}`;
-        if (digits.length >= 9) out += `-${digits.slice(9, 11)}`;
-        input.value = out;
+        let res = '+7';
+        if (digits.length > 1) res += ' (' + digits.slice(1, 4);
+        if (digits.length >= 4) res += ') ' + digits.slice(4, 7);
+        if (digits.length >= 7) res += '-' + digits.slice(7, 9);
+        if (digits.length >= 9) res += '-' + digits.slice(9, 11);
+        el.value = res;
       });
     }
 
-    function switchMode(mode) {
-      clearNotice();
-      const isCreate = mode === 'create';
-      document.getElementById('tabCreate').classList.toggle('active', isCreate);
-      document.getElementById('tabMine').classList.toggle('active', !isCreate);
-      createForm.classList.toggle('hidden', !isCreate);
-      document.getElementById('minePanel').classList.toggle('hidden', isCreate);
-      if (!isCreate && searchPhoneInput.value.replace(/\D/g, '').length >= 10) {
-        loadRecords();
+    function openTab(which) {
+      hideMsg();
+      const isBook = which === 'book';
+      tabBook.classList.toggle('active', isBook);
+      tabMy.classList.toggle('active', !isBook);
+      bookForm.classList.toggle('hidden', !isBook);
+      mySection.classList.toggle('hidden', isBook);
+
+      if (!isBook) {
+        const digits = myPhoneInput.value.replace(/\D/g, '');
+        if (digits.length >= 10) {
+          fetchMyBookings();
+        } else if (lastCreatedBooking) {
+          renderBookings([lastCreatedBooking]);
+        }
       }
+    }
+
+    tabBook.addEventListener('click', function () {
+      openTab('book');
+    });
+
+    tabMy.addEventListener('click', function () {
+      openTab('my');
+    });
+
+    function isCleanServiceTitle(title) {
+      if (!title || typeof title !== 'string') return false;
+      const t = title.trim();
+      if (!t || t.length > 100) return false;
+      if (t.includes('=>') || t.includes('showNotice') || t.includes('fetch(') || t.includes('{')) {
+        return false;
+      }
+      return true;
     }
 
     async function loadServices() {
       try {
         const res = await fetch('/api/services');
         if (!res.ok) return;
-        const rows = await res.json();
-        if (Array.isArray(rows) && rows.length > 0) {
-          serviceSelect.innerHTML = rows
-            .map(s => `<option value="${s.id}">${s.title} — ${s.price} ₽</option>`)
-            .join('');
+        const data = await res.json();
+        if (!Array.isArray(data)) return;
+
+        const clean = data.filter(function (s) {
+          return s && s.id && isCleanServiceTitle(s.title);
+        });
+
+        if (clean.length > 0) {
+          serviceSelect.innerHTML = clean.map(function (s) {
+            return '<option value="' + s.id + '">' + s.title + ' — ' + s.price + ' ₽</option>';
+          }).join('');
         }
       } catch (_) {}
     }
 
-    createForm.addEventListener('submit', async (e) => {
+    bookForm.addEventListener('submit', async function (e) {
       e.preventDefault();
-      clearNotice();
+      hideMsg();
 
-      const full_name = fullNameInput.value.trim();
+      const full_name = nameInput.value.trim();
       const phone = phoneInput.value.trim();
       const service_id = serviceSelect.value;
-      const datetime = slotInput.value;
+      const service_text = serviceSelect.options[serviceSelect.selectedIndex]
+        ? serviceSelect.options[serviceSelect.selectedIndex].text
+        : 'Услуга';
+      const datetime = dtInput.value;
       const digits = phone.replace(/\D/g, '');
 
       if (full_name.length < 2) {
-        return showNotice('Введите ваше имя.', 'err');апись отменена.', 'ok');
-        await loadRecords();
-      } catch (_) {
-        showNotice('Ошибка соединения при отмене записи.', 'err');
+        return showMsg('Введите ваше имя.', 'err');
       }
-    }
+      if (digits.length < 11) {
+        return showMsg('Введите номер телефона полностью.', 'err');
+      }
+      if (!datetime) {
+        return showMsg('Выберите дату и время.', 'err');
+      }
+      if (new Date(datetime) <= new Date()) {
+        return showMsg('Нельзя записаться на прошедшее время.', 'err');
+      }
 
-    async function deleteRecord(id) {
-      clearNotice();
-      if (!confirm('Удалить запись без возможности восстановления?')) return;
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Сохраняем...';
 
       try {
-        const res = await fetch(`/api/appointments/${id}`, { method: 'DELETE' });
-        const data = await res.json().catch(() => ({}));
+        const res = await fetch('/api/appointments', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ full_name: full_name, phone: phone, service_id: service_id, datetime: datetime })
+        });
+        const data = await res.json().catch(function () { return {}; });
+
         if (!res.ok) {
-          return showNotice(data.error || 'Не удалось удалить запись.', 'err');
+          return showMsg(data.error || 'Не удалось создать запись.', 'err');
         }
-        showNotice('Запись удалена.', 'ok');
-        await loadRecords();
+
+        const parts = datetime.split('T');
+        lastCreatedBooking = {
+          id: data.id || null,
+          service_title: service_text,
+          appointment_date: parts[0] || '',
+          appointment_time: (parts[1] || '').slice(0, 5),
+          full_name: full_name,
+          phone: phone,
+          status: 'scheduled'
+        };
+
+        myPhoneInput.value = phone;
+        showMsg('Запись оформлена! Нажмите «Мои записи», чтобы посмотреть её.', 'ok');
+        bookForm.reset();
+        setMinDateTime();
       } catch (_) {
-        showNotice('Ошибка соединения при удалении записи.', 'err');
+        showMsg('Ошибка соединения с сервером.', 'err');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Записаться';
+      }
+    });
+
+    function renderBookings(rows) {
+      if (!Array.isArray(rows) || rows.length === 0) {
+        myList.innerHTML = '<div class="empty">Записей по этому номеру не найдено</div>';
+        return;
+      }
+
+      myList.innerHTML = rows.map(function (r) {
+        const d = r.appointment_date
+          ? new Date(r.appointment_date).toLocaleDateString('ru-RU')
+          : '—';
+        const t = r.appointment_time
+          ? String(r.appointment_time).slice(0, 5)
+          : '—';
+        const cancelled = r.status === 'cancelled';
+        const badgeClass = cancelled ? 'badge off' : 'badge ok';
+        const badgeLabel = cancelled ? 'Отменена' : 'Активна';
+
+        let buttonsHtml = '';
+        if (r.id) {
+          if (!cancelled) {
+            buttonsHtml += '<button type="button" class="btn-cancel" data-action="cancel" data-id="' + r.id + '">Отменить</button>';
+          }
+          buttonsHtml += '<button type="button" class="btn-del" data-action="delete" data-id="' + r.id + '">Удалить</button>';
+        }
+
+        return (
+          '<div class="item">' +
+            '<div class="item-head">' +
+              '<div class="item-title">' + (r.service_title || 'Услуга') + '</div>' +
+              '<span class="' + badgeClass + '">' + badgeLabel + '</span>' +
+            '</div>' +
+            '<div class="item-info">' +
+              '<div>Дата: ' + d + ' в ' + t + (r.price ? ' (' + r.price + ' ₽)' : '') + '</div>' +
+              '<div>Клиент: ' + (r.full_name || '') + ' • ' + (r.phone || '') + '</div>' +
+            '</div>' +
+            (buttonsHtml ? '<div class="item-btns">' + buttonsHtml + '</div>' : '') +
+          '</div>'
+        );
+      }).join('');
+    }
+
+    async function fetchMyBookings() {
+      hideMsg();
+      const phone = myPhoneInput.value.trim();
+      if (phone.replace(/\D/g, '').length < 10) {
+        return showMsg('Введите корректный номер телефона.', 'err');
+      }
+
+      myList.innerHTML = '<div class="empty">Загрузка записей...</div>';
+
+      try {
+        const res = await fetch('/api/appointments/by-phone?phone=' + encodeURIComponent(phone));
+        const data = await res.json().catch(function () { return {}; });
+
+        if (!res.ok) {
+          myList.innerHTML = '<div class="empty">Не удалось загрузить записи</div>';
+          return showMsg(data.error || 'Ошибка загрузки записей.', 'err');
+        }
+
+        renderBookings(data);
+      } catch (_) {
+        myList.innerHTML = '<div class="empty">Ошибка соединения с сервером</div>';
+        showMsg('Ошибка соединения с сервером.', 'err');
       }
     }
 
-    maskPhone(phoneInput);
-    maskPhone(searchPhoneInput);
-    refreshMinSlot();
+    findBtn.addEventListener('click', fetchMyBookings);
+
+    myList.addEventListener('click', async function (e) {
+      const btn = e.target.closest('button[data-action]');
+      if (!btn) return;
+
+      const action = btn.getAttribute('data-action');
+      const id = btn.getAttribute('data-id');
+      if (!id) return;
+
+      hideMsg();
+
+      if (action === 'cancel') {
+        if (!confirm('Отменить запись?')) return;
+        try {
+          const res = await fetch('/api/appointments/' + id + '/cancel', { method: 'PATCH' });
+          const data = await res.json().catch(function () { return {}; });
+          if (!res.ok) return showMsg(data.error || 'Не удалось отменить запись.', 'err');
+          showMsg('Запись отменена.', 'ok');
+          fetchMyBookings();
+        } catch (_) {
+          showMsg('Ошибка при отмене записи.', 'err');
+        }
+      }
+
+      if (action === 'delete') {
+        if (!confirm('Удалить запись?')) return;
+        try {
+          const res = await fetch('/api/appointments/' + id, { method: 'DELETE' });
+          const data = await res.json().catch(function () { return {}; });
+          if (!res.ok) return showMsg(data.error || 'Не удалось удалить запись.', 'err');
+          showMsg('Запись удалена.', 'ok');
+          fetchMyBookings();
+        } catch (_) {
+          showMsg('Ошибка при удалении записи.', 'err');
+        }
+      }
+    });
+
+    formatPhone(phoneInput);
+    formatPhone(myPhoneInput);
+    setMinDateTime();
     loadServices();
   </script>
 </body>
