@@ -11,7 +11,6 @@
       --text: #1e1a24;
       --muted: #6e6878;
       --accent: #d6336c;
-      --accent-hover: #b82357;
       --accent-bg: #fff0f6;
       --border: #f0e2ea;
       --ok-bg: #dcfce7;
@@ -188,9 +187,7 @@
       padding: 13px 16px;
       border: none;
       border-radius: 14px;
-      background: linear-gradient<div id="mySection" class="hidden">
-        <div class="group">
-          <label for="searchPhoneField">Номер телефона</label>
+      background: linear-gradient(135deg, #ec4899, #d6336c);Field">Номер телефона</label>
           <input type="tel" id="searchPhoneField" placeholder="+7 (999) 123-45-67" />
         </div>
         <button type="button" id="searchBtn" class="btn-primary">Найти мои записи</button>
@@ -300,10 +297,10 @@
         try {
           const res = await fetch('/api/services');
           if (!res.ok) return;
-          const items = await res.json();if (!Array.isArray(items)) return;
+          const items = await res.json();
+          if (!Array.isArray(items)) return;
 
-          const valid = items.filter(function (s) {
-            return s && s.id && isValidTitle(s.title);
+          const valid = items.filter(function (s) {return s && s.id && isValidTitle(s.title);
           });
 
           if (valid.length > 0) {
@@ -411,8 +408,10 @@
               '<div class="booking-top">' +
                 '<div class="booking-service">' + (r.service_title || 'Услуга маникюра') + '</div>' +
                 '<span class="status ' + (isCancelled ? 'cancelled' : 'active') + '">' +
-                  (isCancelled ? 'Отменена' : 'Запланироваeg, #ec4899, #d6336c);
-      color: #ffffff;
+                  (isCancelled ? 'Отменена' : 'Запланирована') +
+                '</span>' +
+              '</div>' +
+              '<div class="booking-meta">lor: #ffffff;
       font-size: 15px;
       font-weight: 700;
       cursor: pointer;
@@ -543,7 +542,6 @@
 
       <div id="alertBox" class="alert"></div>
 
-      <!-- Вкладка 1: Запись -->
       <form id="createForm">
         <div class="group">
           <label for="fullName">Ваше имя</label>
@@ -573,10 +571,9 @@
         <button type="submit" id="submitBtn" class="btn-primary">Записаться</button>
       </form>
 
-      <!-- Вкладка 2: Мои записи -->на') +
-                '</span>' +
-              '</div>' +
-              '<div class="booking-meta">' +
+      <div id="mySection" class="hidden">
+        <div class="group">
+          <label for="searchPhone' +
                 '<div>📅 ' + dateStr + ' в ' + timeStr + (r.price ? ' • ' + r.price + ' ₽' : '') + '</div>' +
                 '<div>👤 ' + (r.full_name || '') + (r.phone ? ' • ' + r.phone : '') + '</div>' +
               '</div>' +
