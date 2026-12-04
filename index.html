@@ -3,22 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nails Studio — Онлайн-запись на маникюр</title>
+  <title>Nails Studio — Запись на маникюр</title>
   <style>
-    :root {
-      --bg: linear-gradient(145deg, #fff0f6 0%, #f8f2ff 52%, #f3f4f6 100%);
-      --card: #ffffff;
-      --text: #1e1a24;
-      --muted: #6e6878;
-      --accent: #d6336c;
-      --accent-bg: #fff0f6;
-      --border: #f0e2ea;
-      --ok-bg: #dcfce7;
-      --ok-text: #166534;
-      --err-bg: #ffe4e6;
-      --err-text: #9f1239;
-    }
-
     * {
       box-sizing: border-box;
       margin: 0;
@@ -28,17 +14,17 @@
 
     body {
       min-height: 100vh;
-      background: var(--bg);
-      color: var(--text);
-      padding: 24px 16px 52px;
+      background: linear-gradient(145deg, #fff0f6 0%, #f8f2ff 55%, #f3f4f6 100%);
+      color: #1f1b24;
+      padding: 24px 16px 48px;
     }
 
-    .container {
-      max-width: 500px;
+    .wrap {
+      max-width: 480px;
       margin: 0 auto;
     }
 
-    .header {
+    .top {
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -47,16 +33,16 @@
       flex-wrap: wrap;
     }
 
-    .brand {
+    .logo-row {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 11px;
     }
 
-    .brand-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 14px;
+    .logo-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
       background: linear-gradient(135deg, #f472b6, #d6336c);
       color: #fff;
       display: flex;
@@ -64,23 +50,20 @@
       justify-content: center;
       font-size: 18px;
       font-weight: 700;
-      box-shadow: 0 8px 18px rgba(214, 51, 108, 0.24);
+      box-shadow: 0 8px 18px rgba(214, 51, 108, 0.22);
     }
 
-    .brand-title {
-      font-size: 21px;
+    .logo-title {
+      font-size: 20px;
       font-weight: 800;
-      color: #1e1a24;
-      letter-spacing: -0.02em;
     }
 
-    .brand-sub {
+    .logo-sub {
       font-size: 12px;
-      color: var(--muted);
-      margin-top: 2px;
+      color: #6b6775;
     }
 
-    .master-btn {
+    .master-link {
       text-decoration: none;
       background: #fff;
       color: #374151;
@@ -89,66 +72,59 @@
       border-radius: 12px;
       font-size: 13px;
       font-weight: 700;
-      transition: 0.2s ease;
-    }
-
-    .master-btn:hover {
-      background: #fdf7fa;
-      border-color: #f3c6d8;
     }
 
     .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 24px;
-      box-shadow: 0 18px 42px rgba(125, 32, 74, 0.08);
+      background: #fff;
+      border: 1px solid #f0e2ea;
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: 0 16px 38px rgba(125, 32, 74, 0.08);
     }
 
     .tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      background: var(--accent-bg);
+      gap: 8px;
+      background: #fff0f6;
       padding: 5px;
-      border-radius: 16px;
-      margin-bottom: 20px;
+      border-radius: 15px;
+      margin-bottom: 18px;
     }
 
-    .tab {
+    .tab-btn {
       border: none;
       background: transparent;
-      padding: 11px 12px;
-      border-radius: 12px;
+      padding: 10px;
+      border-radius: 11px;
       font-size: 14px;
       font-weight: 700;
-      color: var(--muted);
+      color: #6b6775;
       cursor: pointer;
-      transition: 0.2s ease;
     }
 
-    .tab.active {
-      background: #ffffff;
-      color: var(--accent);
-      box-shadow: 0 4px 12px rgba(214, 51, 108, 0.12);
+    .tab-btn.active {
+      background: #fff;
+      color: #d6336c;
+      box-shadow: 0 3px 10px rgba(214, 51, 108, 0.12);
     }
 
-    .alert {
+    .notice {
       display: none;
-      padding: 12px 14px;
-      border-radius: 13px;
+      padding: 11px 14px;
+      border-radius: 12px;
       font-size: 14px;
       font-weight: 600;
-      line-height: 1.45;
       margin-bottom: 16px;
+      line-height: 1.4;
     }
 
-    .alert.show { display: block; }
-    .alert.ok { background: var(--ok-bg); color: var(--ok-text); }
-    .alert.err { background: var(--err-bg); color: var(--err-text); }
+    .notice.show { display: block; }
+    .notice.ok { background: #dcfce7; color: #166534; }
+    .notice.err { background: #ffe4e6; color: #9f1239; }
 
-    .group {
-      margin-bottom: 16px;
+    .field {
+      margin-bottom: 15px;
     }
 
     label {
@@ -156,347 +132,232 @@
       font-size: 13px;
       font-weight: 700;
       color: #352f3d;
-      margin-bottom: 7px;
+      margin-bottom: 6px;
     }
 
     input, select {
       width: 100%;
-      padding: 12px 14px;
-      border-radius: 13px;
-      border: 1px solid #e3d8df;
-      background: #ffffff;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1px solid #e2d7de;
       font-size: 15px;
-      color: var(--text);
-      transition: border-color 0.2s, box-shadow 0.2s;
+      color: #1f1b24;
+      background: #fff;
     }
 
     input:focus, select:focus {
       outline: none;
-      border-color: var(--accent);
-      box-shadow: 0 0 0 4px rgba(214, 51, 108, 0.11);
+      border-color: #d6336c;
     }
 
     .hint {
       font-size: 12px;
-      color: var(--muted);
-      margin-top: 6px;
+      color: #6b6775;
+      margin-top: 5px;
     }
 
-    .btn-primary {
+    .btn-main {
       width: 100%;
-      padding: 13px 16px;
+      padding: 13px;
       border: none;
-      border-radius: 14px;
-      background: linear-gradient(135deg, #ec4899, #d6336c);Field">Номер телефона</label>
-          <input type="tel" id="searchPhoneField" placeholder="+7 (999) 123-45-67" />
-        </div>
-        <button type="button" id="searchBtn" class="btn-primary">Найти мои записи</button>
-        <div id="bookingsBox" class="bookings-box">
-          <div class="empty-box">Введите номер телефона и нажмите «Найти мои записи»</div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    (function () {
-      const alertBox = document.getElementById('alertBox');
-      const createForm = document.getElementById('createForm');
-      const mySection = document.getElementById('mySection');
-      const fullName = document.getElementById('fullName');
-      const phoneField = document.getElementById('phoneField');
-      const searchPhoneField = document.getElementById('searchPhoneField');
-      const serviceField = document.getElementById('serviceField');
-      const dateTimeField = document.getElementById('dateTimeField');
-      const submitBtn = document.getElementById('submitBtn');
-      const searchBtn = document.getElementById('searchBtn');
-      const bookingsBox = document.getElementById('bookingsBox');
-      const tabButtons = document.querySelectorAll('.tab[data-tab]');
-
-      let recentBooking = null;
-
-      function showAlert(text, type) {
-        alertBox.textContent = text;
-        alertBox.className = 'alert show ' + (type === 'ok' ? 'ok' : 'err');
-      }
-
-      function hideAlert() {
-        alertBox.textContent = '';
-        alertBox.className = 'alert';
-      }
-
-      function syncMinDateTime() {
-        const now = new Date();
-        now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
-        dateTimeField.min = now.toISOString().slice(0, 16);
-      }
-
-      function bindPhoneMask(input) {
-        input.addEventListener('input', function () {
-          let digits = input.value.replace(/\D/g, '');
-          if (!digits) {
-            input.value = '';
-            return;
-          }
-          if (digits[0] === '8' || digits[0] === '7') {
-            digits = '7' + digits.slice(1);
-          } else {
-            digits = '7' + digits;
-          }
-          digits = digits.slice(0, 11);
-
-          let formatted = '+7';
-          if (digits.length > 1) formatted += ' (' + digits.slice(1, 4);
-          if (digits.length >= 4) formatted += ') ' + digits.slice(4, 7);
-          if (digits.length >= 7) formatted += '-' + digits.slice(7, 9);
-          if (digits.length >= 9) formatted += '-' + digits.slice(9, 11);
-          input.value = formatted;
-        });
-      }
-
-      function switchTab(tabName) {
-        hideAlert();
-        const isCreate = tabName === 'create';
-
-        tabButtons.forEach(function (btn) {
-          btn.classList.toggle('active', btn.getAttribute('data-tab') === tabName);
-        });
-
-        createForm.classList.toggle('hidden', !isCreate);
-        mySection.classList.toggle('hidden', isCreate);
-
-        if (!isCreate) {
-          const digits = searchPhoneField.value.replace(/\D/g, '');
-          if (digits.length >= 10) {
-            loadBookings();
-          } else if (recentBooking) {
-            renderBookings([recentBooking]);
-          }
-        }
-      }
-
-      document.addEventListener('click', function (e) {
-        const tabBtn = e.target.closest('.tab[data-tab]');
-        if (tabBtn) {
-          e.preventDefault();
-          switchTab(tabBtn.getAttribute('data-tab'));
-        }
-      });
-
-      function isValidTitle(title) {
-        if (!title || typeof title !== 'string') return false;
-        const clean = title.trim();
-        if (!clean || clean.length > 100) return false;
-        if (clean.includes('=>') || clean.includes('showAlert') || clean.includes('fetch(') || clean.includes('{')) {
-          return false;
-        }
-        return true;
-      }
-
-      async function loadServices() {
-        try {
-          const res = await fetch('/api/services');
-          if (!res.ok) return;
-          const items = await res.json();
-          if (!Array.isArray(items)) return;
-
-          const valid = items.filter(function (s) {return s && s.id && isValidTitle(s.title);
-          });
-
-          if (valid.length > 0) {
-            serviceField.innerHTML = valid.map(function (s) {
-              return '<option value="' + s.id + '">' + s.title + ' — ' + s.price + ' ₽</option>';
-            }).join('');
-          }
-        } catch (_) {}
-      }
-
-      createForm.addEventListener('submit', async function (e) {
-        e.preventDefault();
-        hideAlert();
-
-        const nameVal = fullName.value.trim();
-        const phoneVal = phoneField.value.trim();
-        const serviceVal = serviceField.value;
-        const serviceLabel = serviceField.options[serviceField.selectedIndex]
-          ? serviceField.options[serviceField.selectedIndex].text
-          : 'Услуга маникюра';
-        const dtVal = dateTimeField.value;
-        const digits = phoneVal.replace(/\D/g, '');
-
-        if (nameVal.length < 2) {
-          return showAlert('Введите ваше имя.', 'err');
-        }
-        if (digits.length < 11) {
-          return showAlert('Введите номер телефона полностью.', 'err');
-        }
-        if (!dtVal) {
-          return showAlert('Выберите дату и время.', 'err');
-        }
-        if (new Date(dtVal) <= new Date()) {
-          return showAlert('Нельзя записаться на прошедшее время.', 'err');
-        }
-
-        submitBtn.disabled = true;
-        submitBtn.textContent = 'Сохраняем...';
-
-        try {
-          const res = await fetch('/api/appointments', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              full_name: nameVal,
-              phone: phoneVal,
-              service_id: serviceVal,
-              datetime: dtVal
-            })
-          });
-
-          const data = await res.json().catch(function () { return {}; });
-          if (!res.ok) {
-            return showAlert(data.error || 'Не удалось оформить запись.', 'err');
-          }
-
-          const parts = dtVal.split('T');
-          recentBooking = {
-            id: data.id || null,
-            service_title: serviceLabel,
-            appointment_date: parts[0] || '',
-            appointment_time: (parts[1] || '').slice(0, 5),
-            full_name: nameVal,
-            phone: phoneVal,
-            status: 'scheduled'
-          };
-
-          searchPhoneField.value = phoneVal;
-          showAlert('Запись создана! Нажмите «Мои записи», чтобы посмотреть её.', 'ok');
-          createForm.reset();
-          syncMinDateTime();
-        } catch (_) {
-          showAlert('Ошибка соединения с сервером.', 'err');
-        } finally {
-          submitBtn.disabled = false;
-          submitBtn.textContent = 'Записаться';
-        }
-      });
-
-      function renderBookings(rows) {
-        if (!Array.isArray(rows) || rows.length === 0) {
-          bookingsBox.innerHTML = '<div class="empty-box">Записей по этому номеру не найдено</div>';
-          return;
-        }
-
-        bookingsBox.innerHTML = rows.map(function (r) {
-          const dateStr = r.appointment_date
-            ? new Date(r.appointment_date).toLocaleDateString('ru-RU')
-            : '—';
-          const timeStr = r.appointment_time
-            ? String(r.appointment_time).slice(0, 5)
-            : '—';
-          const isCancelled = r.status === 'cancelled';
-
-          let btns = '';
-          if (r.id) {
-            if (!isCancelled) {
-              btns += '<button type="button" class="btn-cancel" data-action="cancel" data-id="' + r.id + '">Отменить</button>';
-            }
-            btns += '<button type="button" class="btn-delete" data-action="delete" data-id="' + r.id + '">Удалить</button>';
-          }
-
-          return (
-            '<div class="booking-card">' +
-              '<div class="booking-top">' +
-                '<div class="booking-service">' + (r.service_title || 'Услуга маникюра') + '</div>' +
-                '<span class="status ' + (isCancelled ? 'cancelled' : 'active') + '">' +
-                  (isCancelled ? 'Отменена' : 'Запланирована') +
-                '</span>' +
-              '</div>' +
-              '<div class="booking-meta">lor: #ffffff;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #ec4899, #d6336c);
+      color: #fff;
       font-size: 15px;
       font-weight: 700;
       cursor: pointer;
-      box-shadow: 0 10px 20px rgba(214, 51, 108, 0.22);
-      transition: transform 0.15s ease, opacity 0.2s ease;
+      margin-top: 4px;
     }
 
-    .btn-primary:hover:not(:disabled) {
-      transform: translateY(-1px);
-    }
-
-    .btn-primary:disabled {
+    .btn-main:disabled {
       opacity: 0.65;
       cursor: not-allowed;
     }
 
-    .hidden {
-      display: none !important;
+    .hide {
+      display: none;
     }
 
-    .bookings-box {
-      margin-top: 20px;
+    .list {
+      margin-top: 18px;
       display: flex;
       flex-direction: column;
       gap: 12px;
     }
 
-    .empty-box {
+    .empty {
       text-align: center;
-      padding: 22px 14px;
-      border-radius: 15px;
+      padding: 20px 12px;
+      border-radius: 14px;
       background: #fdf7fa;
       border: 1px dashed #efc8d9;
-      color: var(--muted);
+      color: #6b6775;
       font-size: 14px;
     }
 
-    .booking-card {
-      border: 1px solid var(--border);
-      background: #fffdfd;
-      border-radius: 16px;
-      padding: 15px;
+    .item {
+      border: 1px solid #f0e2ea;
+      border-radius: 15px;
+      padd(now.getMinutes() - now.getTimezoneOffset());
+      document.getElementById('inpDt').min = now.toISOString().slice(0, 16);
     }
 
-    .booking-top {
+    function maskPhone(input) {
+      var digits = input.value.replace(/\D/g, '');
+      if (!digits) {
+        input.value = '';
+        return;
+      }
+      if (digits[0] === '8' || digits[0] === '7') {
+        digits = '7' + digits.slice(1);
+      } else {
+        digits = '7' + digits;
+      }
+      digits = digits.slice(0, 11);
+
+      var out = '+7';
+      if (digits.length > 1) out += ' (' + digits.slice(1, 4);
+      if (digits.length >= 4) out += ') ' + digits.slice(4, 7);
+      if (digits.length >= 7) out += '-' + digits.slice(7, 9);
+      if (digits.length >= 9) out += '-' + digits.slice(9, 11);
+      input.value = out;
+    }
+
+    function setTab(mode) {
+      clearNotice();
+      var isBook = mode === 'book';
+      document.getElementById('btnTabBook').className = isBook ? 'tab-btn active' : 'tab-btn';
+      document.getElementById('btnTabMy').className = !isBook ? 'tab-btn active' : 'tab-btn';
+      document.getElementById('bookForm').className = isBook ? '' : 'hide';
+      document.getElementById('myTabPanel').className = !isBook ? '' : 'hide';
+
+      if (!isBook) {
+        var ph = document.getElementById('inpSearchPhone').value.replace(/\D/g, '');
+        if (ph.length >= 10) {
+          findMyRecords();
+        } else if (lastSavedRecord) {
+          drawRecords([lastSavedRecord]);
+        }
+      }
+    }
+
+    function isGoodServiceTitle(t) {
+      if (!t || typeof t !== 'string') return false;
+      var s = t.trim();
+      if (!s || s.length > 90) return false;
+      if (s.indexOf('=>') !== -1 || s.indexOf('showNotice') !== -1 || s.indexOf('fetch(') !== -1) return false;
+      return true;
+    }
+
+    function initServices() {
+      fetch('/api/services')
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (list) {
+          if (!Array.isArray(list)) return;
+          var clean = list.filter(function (item) {
+            return item && item.id && isGoodServiceTitle(item.title);
+          });
+          if (clean.length > 0) {
+            var sel = document.getElementById('selService');
+            sel.innerHTML = clean.map(function (s) {
+              return '<option value="' + s.id + '">' + s.title + ' — ' + s.price + ' ₽</option>';
+            }).join('');
+          }
+        })
+        .catch(function () {});
+    }
+
+    function submitBooking(e) {
+      e.preventDefault();
+      clearNotice();
+
+      var fullName = document.getElementById('inpName').value.trim();
+      var phone = document.getElementById('inpPhone').value.trim();
+      var sel = document.getElementById('selService');
+      var serviceId = sel.value;
+      var serviceText = sel.options[sel.selectedIndex] ? sel.options[sel.selectedIndex].text : 'Услуга';
+      var dt = document.getElementById('inpDt').value;
+      var digits = phone.replace(/\D/g, '');
+
+      if (fullName.length < 2) {
+        showNotice('Введите ваше имя.', 'err');
+        return;
+      }
+      if (digits.length < 11) {
+        showNotice('Введите номер телефона полностью.', 'err');
+        return;
+      }
+      if (!dt) {
+        showNotice('Выберите дату и время.', 'err');
+        return;
+      }
+      if (new Date(dt) <= new Date()) {
+        showNotice('Нельзя записаться на прошедшее время.', 'err');
+        return;
+      }
+
+      var btn = document.getElementById('btnBookSubmit');
+      btn.disabled = true;
+      btn.textContent = 'Сохраняем...';
+
+      fetch('/api/appointments', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          full_name: fullName,
+          phone: phone,
+          service_id: serviceId,
+          datetime: dt
+        })
+      })
+        .then(function (r) {
+          return r.json().catch(function () { return {}; }).then(function (d) {
+            return { ok: r.ok, data: d };
+          });
+        })
+        .then(funcing: 14px;
+      background: #fffdfd;
+    }
+
+    .item-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      margin-bottom: 8px;
+      gap: 8px;
+      margin-bottom: 6px;
     }
 
-    .booking-service {
+    .item-name {
       font-size: 15px;
       font-weight: 700;
-      color: #1e1a24;
     }
 
-    .status {
+    .pill {
       font-size: 12px;
       font-weight: 700;
-      padding: 4px 10px;
+      padding: 3px 9px;
       border-radius: 999px;
-      white-space: nowrap;
     }
 
-    .status.active { background: var(--ok-bg); color: var(--ok-text); }
-    .status.cancelled { background: var(--err-bg); color: var(--err-text); }
+    .pill.ok { background: #dcfce7; color: #166534; }
+    .pill.off { background: #fee2e2; color: #991b1b; }
 
-    .booking-meta {
+    .item-meta {
       font-size: 13px;
       color: #4b4656;
-      line-height: 1.55;
+      line-height: 1.5;
     }
 
-    .booking-actions {
+    .item-actions {
       display: flex;
       gap: 8px;
-      margin-top: 12px;
+      margin-top: 10px;
       flex-wrap: wrap;
     }
 
-    .btn-cancel {
-      padding: 7px 12px;
-      border-radius: 10px;
+    .btn-sm-cancel {
+      padding: 7px 11px;
+      border-radius: 9px;
       border: 1px solid #fda4af;
       background: #fff;
       color: #be123c;
@@ -505,11 +366,9 @@
       cursor: pointer;
     }
 
-    .btn-cancel:hover { background: #fff1f2; }
-
-    .btn-delete {
-      padding: 7px 12px;
-      border-radius: 10px;
+    .btn-sm-del {
+      padding: 7px 11px;
+      border-radius: 9px;
       border: 1px solid #e5e7eb;
       background: #f9fafb;
       color: #374151;
@@ -517,141 +376,225 @@
       font-weight: 700;
       cursor: pointer;
     }
-
-    .btn-delete:hover { background: #f3f4f6; }
   </style>
 </head>
 <body>
-  <div class="container">
-    <div class="header">
-      <div class="brand">
-        <div class="brand-icon">✦</div>
+  <div class="wrap">
+    <div class="top">
+      <div class="logo-row">
+        <div class="logo-badge">✦</div>
         <div>
-          <div class="brand-title">Nails Studio</div>
-          <div class="brand-sub">Онлайн-запись к мастеру и ваши визиты</div>
+          <div class="logo-title">Nails Studio</div>
+          <div class="logo-sub">Запись на маникюр и мои визиты</div>
         </div>
       </div>
-      <a href="/master.html" class="master-btn">Кабинет мастера</a>
+      <a href="/master.html" class="master-link">Кабинет мастера</a>
     </div>
 
     <div class="card">
       <div class="tabs">
-        <button type="button" class="tab active" data-tab="create">Записаться</button>
-        <button type="button" class="tab" data-tab="my">Мои записи</button>
+        <button type="button" id="btnTabBook" class="tab-btn active" onclick="setTab('book')">Записаться</button>
+        <button type="button" id="btnTabMy" class="tab-btn" onclick="setTab('my')">Мои записи</button>
       </div>
 
-      <div id="alertBox" class="alert"></div>
+      <div id="notice" class="notice"></div>
 
-      <form id="createForm">
-        <div class="group">
-          <label for="fullName">Ваше имя</label>
-          <input type="text" id="fullName" placeholder="Виктория" required />
+      <form id="bookForm" onsubmit="submitBooking(event)">
+        <div class="field">
+          <label for="inpName">Ваше имя</label>
+          <input type="text" id="inpName" placeholder="Виктория" required />
         </div>
 
-        <div class="group">
-          <label for="phoneField">Номер телефона</label>
-          <input type="tel" id="phoneField" placeholder="+7 (999) 123-45-67" required />
+        <div class="field">
+          <label for="inpPhone">Номер телефона</label>
+          <input type="tel" id="inpPhone" placeholder="+7 (999) 123-45-67" oninput="maskPhone(this)" required />
         </div>
 
-        <div class="group">
-          <label for="serviceField">Услуга</label>
-          <select id="serviceField" required>
+        <div class="field">
+          <label for="selService">Услуга</label>
+          <select id="selService" required>
             <option value="1">Маникюр с покрытием — 1500 ₽</option>
             <option value="2">Наращивание ногтей — 2200 ₽</option>
             <option value="3">Снятие + гигиенический маникюр — 1000 ₽</option>
           </select>
         </div>
 
-        <div class="group">
-          <label for="dateTimeField">Дата и время</label>
-          <input type="datetime-local" id="dateTimeField" required />
+        <div class="field">
+          <label for="inpDt">Дата и время</label>
+          <input type="datetime-local" id="inpDt" required />
           <div class="hint">Прошедшее время и занятые слоты недоступны</div>
         </div>
 
-        <button type="submit" id="submitBtn" class="btn-primary">Записаться</button>
+        <button type="submit" id="btnBookSubmit" class="btn-main">Записаться</button>
       </form>
 
-      <div id="mySection" class="hidden">
-        <div class="group">
-          <label for="searchPhone' +
-                '<div>📅 ' + dateStr + ' в ' + timeStr + (r.price ? ' • ' + r.price + ' ₽' : '') + '</div>' +
-                '<div>👤 ' + (r.full_name || '') + (r.phone ? ' • ' + r.phone : '') + '</div>' +
-              '</div>' +
-              (btns ? '<div class="booking-actions">' + btns + '</div>' : '') +
-            '</div>'
-          );
-        }).join('');
-      }
+      <div id="myTabPanel" class="hide">
+        <div class="field">
+          <label for="inpSearchPhone">Номер телефона</label>
+          <input type="tel" id="inpSearchPhone" placeholder="+7 (999) 123-45-67" oninput="maskPhone(this)" />
+        </div>
+        <button type="button" class="btn-main" onclick="findMyRecords()">Найти мои записи</button>
+        <div id="recordsContainer" class="list">
+          <div class="empty">Введите номер телефона и нажмите «Найти мои записи»</div>
+        </div>
+      </div>
+    </div>
+  </div>
 
-      async function loadBookings() {
-        hideAlert();
-        const phoneVal = searchPhoneField.value.trim();
-        if (phoneVal.replace(/\D/g, '').length < 10) {
-          return showAlert('Введите номер телефона для поиска.', 'err');
-        }
+  <script>
+    var lastSavedRecord = null;
 
-        bookingsBox.innerHTML = '<div class="empty-box">Загрузка записей...</div>';
+    function showNotice(msg, kind) {
+      var el = document.getElementById('notice');
+      el.textContent = msg;
+      el.className = 'notice show ' + (kind === 'ok' ? 'ok' : 'err');
+    }
 
-        try {
-          const res = await fetch('/api/appointments/by-phone?phone=' + encodeURIComponent(phoneVal));
-          const data = await res.json().catch(function () { return {}; });
+    function clearNotice() {
+      var el = document.getElementById('notice');
+      el.textContent = '';
+      el.className = 'notice';
+    }
 
+    function setMinDt() {
+      var now = new Date();
+      now.setMinutestion (res) {
           if (!res.ok) {
-            bookingsBox.innerHTML = '<div class="empty-box">Не удалось загрузить записи</div>';
-            return showAlert(data.error || 'Ошибка при загрузке записей.', 'err');
+            showNotice(res.data.error || 'Не удалось создать запись.', 'err');
+            return;
           }
+          var parts = dt.split('T');
+          lastSavedRecord = {
+            id: res.data.id || null,
+            service_title: serviceText,
+            appointment_date: parts[0] || '',
+            appointment_time: (parts[1] || '').slice(0, 5),
+            full_name: fullName,
+            phone: phone,
+            status: 'scheduled'
+          };
+          document.getElementById('inpSearchPhone').value = phone;
+          showNotice('Запись создана! Нажмите «Мои записи», чтобы посмотреть её.', 'ok');
+          document.getElementById('bookForm').reset();
+          setMinDt();
+        })
+        .catch(function () {
+          showNotice('Ошибка соединения с сервером.', 'err');
+        })
+        .finally(function () {
+          btn.disabled = false;
+          btn.textContent = 'Записаться';
+        });
+    }
 
-          renderBookings(data);
-        } catch (_) {
-          bookingsBox.innerHTML = '<div class="empty-box">Ошибка соединения с сервером</div>';
-          showAlert('Ошибка соединения с сервером.', 'err');
-        }
+    function drawRecords(rows) {
+      var box = document.getElementById('recordsContainer');
+      if (!Array.isArray(rows) || rows.length === 0) {
+        box.innerHTML = '<div class="empty">Записей по этому номеру не найдено</div>';
+        return;
       }
 
-      searchBtn.addEventListener('click', loadBookings);
+      box.innerHTML = rows.map(function (r) {
+        var d = r.appointment_date ? new Date(r.appointment_date).toLocaleDateString('ru-RU') : '—';
+        var t = r.appointment_time ? String(r.appointment_time).slice(0, 5) : '—';
+        var cancelled = r.status === 'cancelled';
 
-      bookingsBox.addEventListener('click', async function (e) {
-        const btn = e.target.closest('button[data-action]');
-        if (!btn) return;
-
-        const action = btn.getAttribute('data-action');
-        const id = btn.getAttribute('data-id');
-        if (!id) return;
-
-        hideAlert();
-
-        if (action === 'cancel') {
-          if (!confirm('Отменить эту запись?')) return;
-          try {
-            const res = await fetch('/api/appointments/' + id + '/cancel', { method: 'PATCH' });
-            const data = await res.json().catch(function () { return {}; });
-            if (!res.ok) return showAlert(data.error || 'Не удалось отменить запись.', 'err');
-            showAlert('Запись отменена.', 'ok');
-            loadBookings();
-          } catch (_) {
-            showAlert('Ошибка соединения при отмене записи.', 'err');
+        var actions = '';
+        if (r.id) {
+          if (!cancelled) {
+            actions += '<button type="button" class="btn-sm-cancel" onclick="cancelRecord(' + r.id + ')">Отменить</button>';
           }
+          actions += '<button type="button" class="btn-sm-del" onclick="deleteRecord(' + r.id + ')">Удалить</button>';
         }
 
-        if (action === 'delete') {
-          if (!confirm('Удалить запись?')) return;
-          try {
-            const res = await fetch('/api/appointments/' + id, { method: 'DELETE' });
-            const data = await res.json().catch(function () { return {}; });
-            if (!res.ok) return showAlert(data.error || 'Не удалось удалить запись.', 'err');
-            showAlert('Запись удалена.', 'ok');
-            loadBookings();
-          } catch (_) {
-            showAlert('Ошибка соединения при удалении записи.', 'err');
-          }
-        }
-      });
+        return (
+          '<div class="item">' +
+            '<div class="item-top">' +
+              '<div class="item-name">' + (r.service_title || 'Услуга') + '</div>' +
+              '<span class="pill ' + (cancelled ? 'off' : 'ok') + '">' + (cancelled ? 'Отменена' : 'Активна') + '</span>' +
+            '</div>' +
+            '<div class="item-meta">' +
+              '<div>Дата: ' + d + ' в ' + t + (r.price ? ' • ' + r.price + ' ₽' : '') + '</div>' +
+              '<div>Клиент: ' + (r.full_name || '') + (r.phone ? ' • ' + r.phone : '') + '</div>' +
+            '</div>' +
+            (actions ? '<div class="item-actions">' + actions + '</div>' : '') +
+          '</div>'
+        );
+      }).join('');
+    }
 
-      bindPhoneMask(phoneField);
-      bindPhoneMask(searchPhoneField);
-      syncMinDateTime();
-      loadServices();
-    })();
+    function findMyRecords() {
+      clearNotice();
+      var phone = document.getElementById('inpSearchPhone').value.trim();
+      var box = document.getElementById('recordsContainer');
+
+      if (phone.replace(/\D/g, '').length < 10) {
+        showNotice('Введите номер телефона для поиска.', 'err');
+        return;
+      }
+
+      box.innerHTML = '<div class="empty">Загрузка записей...</div>';
+
+      fetch('/api/appointments/by-phone?phone=' + encodeURIComponent(phone))
+        .then(function (r) {
+          return r.json().catch(function () { return {}; }).then(function (d) {
+            return { ok: r.ok, data: d };
+          });
+        })
+        .then(function (res) {
+          if (!res.ok) {
+            box.innerHTML = '<div class="empty">Не удалось загрузить записи</div>';
+            showNotice(res.data.error || 'Ошибка поиска записей.', 'err');
+            return;
+          }
+          drawRecords(res.data);
+        })
+        .catch(function () {
+          box.innerHTML = '<div class="empty">Ошибка соединения с сервером</div>';
+          showNotice('Ошибка соединения с сервером.', 'err');
+        });
+    }
+
+    function cancelRecord(id) {
+      clearNotice();
+      if (!confirm('Отменить запись?')) return;
+
+      fetch('/api/appointments/' + id + '/cancel', { method: 'PATCH' })
+        .then(function (r) { return r.ok; })
+        .then(function (ok) {
+          if (!ok) {
+            showNotice('Не удалось отменить запись.', 'err');
+            return;
+          }
+          showNotice('Запись отменена.', 'ok');
+          findMyRecords();
+        })
+        .catch(function () {
+          showNotice('Ошибка при отмене записи.', 'err');
+        });
+    }
+
+    function deleteRecord(id) {
+      clearNotice();
+      if (!confirm('Удалить запись?')) return;
+
+      fetch('/api/appointments/' + id, { method: 'DELETE' })
+        .then(function (r) { return r.ok; })
+        .then(function (ok) {
+          if (!ok) {
+            showNotice('Не удалось удалить запись.', 'err');
+            return;
+          }
+          showNotice('Запись удалена.', 'ok');
+          findMyRecords();
+        })
+        .catch(function () {
+          showNotice('Ошибка при удалении записи.', 'err');
+        });
+    }
+
+    setMinDt();
+    initServices();
   </script>
 </body>
 </html>
