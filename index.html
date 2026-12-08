@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Nails Studio — Запись на маникюр</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -45,37 +45,39 @@
       font-size: 15px;
       font-weight: 500;
       cursor: pointer;
-      transition: 0.15s;
     }
     .btn-primary {
       background: #e91e8c;
       color: white;
+      width: 100%;
     }
     .btn-primary:hover { background: #c2185b; }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
     .btn-outline {
       background: white;
       border: 1px solid #ddd;
       color: #555;
+      text-decoration: none;
+      display: inline-block;
     }
     .btn-outline:hover { background: #f5f5f5; }
-    .btn-danger {
-      background: #fff;
-      border: 1px solid #f44336;
-      color: #f44336;
+    .btn-sm {
       padding: 6px 12px;
       font-size: 13px;
+      border-radius: 8px;
     }
-    .btn-danger:hover { background: #ffebee; }
-    .btn-warning {
+    .btn-cancel {
       background: #fff;
       border: 1px solid #ff9800;
       color: #ff9800;
-      padding: 6px 12px;
-      font-size: 13px;
     }
-    .btn-warning:hover { background: #fff3e0; }
+    .btn-delete {
+      background: #fff;
+      border: 1px solid #f44336;
+      color: #f44336;
+    }
     .container {
-      max-width: 520px;
+      max-width: 480px;
       margin: 40px auto;
       padding: 0 16px;
     }
@@ -130,26 +132,24 @@
       color: #999;
       margin-top: 4px;
     }
-    .error-text {
-      color: #e53935;
-      font-size: 13px;
-      margin-top: 4px;
-    }
     .banner {
-      position: fixed;
-      top: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      padding: 12px 24px;
-      border-radius: 10px;
-      color: white;
-      font-size: 15px;
-      z-index: 1000;
       display: none;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+      font-size: 14px;
+      font-weight: 500;
     }
-    .banner.ok { background: #43a047; }
-    .banner.err { background: #e53935; }
+    .banner.ok {
+      display: block;
+      background: #e8f5e9;
+      color: #2e7d32;
+    }
+    .banner.err {
+      display: block;
+      background: #ffebee;
+      color: #c62828;
+    }
     .appointment {
       border: 1px solid #eee;
       border-radius: 12px;
@@ -176,18 +176,6 @@
       gap: 8px;
       margin-top: 12px;
     }
-    .empty {
-      text-align: center;
-      color: #999;
-      padding: 40px 0;
-    }
-    .master-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 20px;
-    }
-    .hidden { display: none !important; }
     .status {
       display: inline-block;
       padding: 2px 8px;
@@ -197,14 +185,16 @@
     }
     .status-active { background: #e8f5e9; color: #2e7d32; }
     .status-cancelled { background: #ffebee; color: #c62828; }
+    .empty {
+      text-align: center;
+      color: #999;
+      padding: 30px 0;
+    }
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
 
-<div class="banner" id="banner"></div>
-
-<!-- ========== КЛИЕНТСКАЯ ЧАСТЬ ========== -->
-<div id="clientView">
   <div class="header">
     <div class="logo">
       <div class="logo-icon">✦</div>
@@ -213,299 +203,263 @@
         <div style="font-size:12px;color:#888;font-weight:400">Запись на маникюр</div>
       </div>
     </div>
-    <button class="btn btn-outline" onclick="showMaster()">Кабинет мастера</button>
+    <a href="/master.html" class="btn btn-outline">Кабинет мастера</a>
   </div>
 
   <div class="container">
     <div class="card">
       <div class="tabs">
-        <button class="tab active" id="tabBook" onclick="switchTab('book')">Записаться</button>
-        <button class="tab" id="tabMy" onclick="switchTab('my')">Мои записи</button>
+        <button class="tab active" id="tabBook" type="button">Записаться</button>
+        <button class="tab" id="tabMy" type="button">Мои записи</button>
       </div>
 
+      <div id="banner" class="banner"></div>
+
       <!-- Форма записи -->
-      <div id="bookPanel">
+      <form id="formBook">
         <div class="form-group">
           <label>Ваше имя</label>
-          <input type="text" id="fName" placeholder="Анна" autocomplete="name">
+          <input type="text" id="fName" placeholder="Анна" required>
         </div>
         <div class="form-group">
           <label>Номер телефона</label>
-          <input type="tel" id="fPhone" placeholder="+7 (999) 999-99-99" autocomplete="tel">
+          <input type="tel" id="fPhone" placeholder="+7 (999) 999-99-99" required>
         </div>
         <div class="form-group">
           <label>Услуга</label>
-          <select id="fService">
+          <select id="fService" required>
             <option value="Маникюр с покрытием — 1500 ₽">Маникюр с покрытием — 1500 ₽</option>
             <option value="Маникюр без покрытия — 1000 ₽">Маникюр без покрытия — 1000 ₽</option>
             <option value="Педикюр — 1800 ₽">Педикюр — 1800 ₽</option>
             <option value="Снятие покрытия — 400 ₽">Снятие покрытия — 400 ₽</option>
-            <option value="Дизайн 1 ноготь — 100 ₽">Дизайн 1 ноготь — 100 ₽</option>
           </select>
         </div>
         <div class="form-group">
           <label>Дата и время</label>
-          <input type="datetime-local" id="fDateTime">
-          <div class="hint" id="dtHint">Прошедшее время недоступно</div>
-          <div class="error-text hidden" id="dtError">Укажите дату и время</div>
+          <input type="datetime-local" id="fDt" required>
+          <div class="hint">Прошедшее время недоступно</div>
         </div>
-        <button class="btn btn-primary" style="width:100%" onclick="createBooking()">Записаться</button>
-      </div>
+        <button type="submit" class="btn btn-primary" id="btnSave">Записаться</button>
+      </form>
 
       <!-- Мои записи -->
-      <div id="myPanel" class="hidden">
+      <div id="panelMy" class="hidden">
         <div class="form-group">
-          <label>Номер телефона для поиска</label>
+          <label>Номер телефона</label>
           <input type="tel" id="fSearch" placeholder="+7 (999) 999-99-99">
         </div>
-        <button class="btn btn-primary" style="width:100%;margin-bottom:20px" onclick="searchBookings()">Найти записи</button>
-        <div id="myList"></div>
+        <button type="button" class="btn btn-primary" id="btnFind">Найти записи</button>
+        <div id="listMy" style="margin-top:20px"></div>
       </div>
     </div>
   </div>
-</div>
-
-<!-- ========== КАБИНЕТ МАСТЕРА ========== -->
-<div id="masterView" class="hidden">
-  <div class="header">
-    <div class="logo">
-      <div class="logo-icon">✦</div>
-      <div>Кабинет мастера</div>
-    </div>
-    <button class="btn btn-outline" onclick="showClient()">← Назад к записи</button>
-  </div>
-
-  <div class="container" style="max-width:700px">
-    <div class="card">
-      <div class="master-header">
-        <h2 style="font-size:18px">Все записи</h2>
-        <button class="btn btn-outline" onclick="loadAllAppointments()">Обновить</button>
-      </div>
-      <div id="masterList"></div>
-    </div>
-  </div>
-</div>
 
 <script>
-  // ========== УТИЛИТЫ ==========
+document.addEventListener('DOMContentLoaded', function () {
+  var tabBook = document.getElementById('tabBook');
+  var tabMy = document.getElementById('tabMy');
+  var formBook = document.getElementById('formBook');
+  var panelMy = document.getElementById('panelMy');
+  var banner = document.getElementById('banner');
+  var fName = document.getElementById('fName');
+  var fPhone = document.getElementById('fPhone');
+  var fService = document.getElementById('fService');
+  var fDt = document.getElementById('fDt');
+  var fSearch = document.getElementById('fSearch');
+  var btnSave = document.getElementById('btnSave');
+  var btnFind = document.getElementById('btnFind');
+  var listMy = document.getElementById('listMy');
+
   function showBanner(text, type) {
-    var b = document.getElementById('banner');
-    b.textContent = text;
-    b.className = 'banner ' + type;
-    b.style.display = 'block';
-    setTimeout(function () { b.style.display = 'none'; }, 3000);
+    banner.textContent = text;
+    banner.className = 'banner ' + type;
   }
 
-  function formatPhone(input) {input.addEventListener('input', function () {
-      var x = input.value.replace(/\D/g, '').slice(0, 11);
-      if (x.length > 0 && x[0] === '8') x = '7' + x.slice(1);
-      if (x.length > 0 && x[0] !== '7') x = '7' + x;
-      var res = '';
-      if (x.length > 0) res = '+7';
-      if (x.length > 1) res += ' (' + x.slice(1, 4);
-      if (x.length >= 4) res += ')';
-      if (x.length > 4) res += ' ' + x.slice(4, 7);
-      if (x.length > 7) res += '-' + x.slice(7, 9);
-      if (x.length > 9) res += '-' + x.slice(9, 11);
-      input.value = res;
-    });
+  function hideBanner() {
+    banner.textContent = '';
+    banner.className = 'banner';
   }
 
   function setMinDt() {
     var now = new Date();
-    now.setMinutes(now.getMinutes() + 5); // небольшой запас
-    var y = now.getFullYear();
-    var m = String(now.getMonth() + 1).padStart(2, '0');
-    var d = String(now.getDate()).padStart(2, '0');
-    var h = String(now.getHours()).padStart(2, '0');
-    var min = String(now.getMinutes()).padStart(2, '0');
-    var val = y + '-' + m + '-' + d + 'T' + h + ':' + min;
-    document.getElementById('fDateTime').min = val;
+    now.setMinutes(now.getMinutes() + 2);
+    var local = new Date(now.getTime() - now.getTimezoneOffset() * 60000);
+    fDt.min = local.toISOString().slice(0, 16);
   }
 
-  function phoneToDigits(str) {
-    return (str || '').replace(/\D/g, '');
+  function formatPhone(input) {
+    input.addEventListener('input', function () {
+      var d = input.value.replace(/\D/g, '');
+      if (!d) { input.value = ''; return; }
+      if (d[0] === '8') d = '7' + d.slice(1);
+      if (d[0] !== '7') d = '7' + d;
+      d = d.slice(0, 11);
+      var out = '+7';
+      if (d.length > 1) out += ' (' + d.slice(1, 4);
+      if (d.length >= 4) out += ') ' + d.slice(4, 7);
+      if (d.length >= 7) out += '-' + d.slice(7, 9);
+      if (d.length >= 9) out += '-' + d.slice(9, 11);
+      input.value = out;
+    });
   }
 
-  // ========== НАВИГАЦИЯ ==========
   function switchTab(name) {
-    document.getElementById('tabBook').classList.toggle('active', name === 'book');
-    document.getElementById('tabMy').classList.toggle('active', name === 'my');
-    document.getElementById('bookPanel').classList.toggle('hidden', name !== 'book');
-    document.getElementById('myPanel').classList.toggle('hidden', name !== 'my');
+    hideBanner();
+    var isBook = name === 'book';
+    tabBook.classList.toggle('active', isBook);
+    tabMy.classList.toggle('active', !isBook);
+    formBook.classList.toggle('hidden', !isBook);
+    panelMy.classList.toggle('hidden', isBook);
   }
 
-  function showMaster() {
-    document.getElementById('clientView').classList.add('hidden');
-    document.getElementById('masterView').classList.remove('hidden');
-    loadAllAppointments();
-  }
+  tabBook.addEventListener('click', function () { switchTab('book'); });
+  tabMy.addEventListener('click', function () { switchTab('my'); });
 
-  function showClient() {
-    document.getElementById('masterView').classList.add('hidden');
-    document.getElementById('clientView').classList.remove('hidden');
-  }
+  // Создание записи
+  formBook.addEventListener('submit', function (e) {
+    e.preventDefault();
+    hideBanner();
 
-  // ========== ЗАПИСЬ ==========
-  function createBooking() {
-    var name = document.getElementById('fName').value.trim();
-    var phone = phoneToDigits(document.getElementById('fPhone').value);
-    var service = document.getElementById('fService').value;
-    var dt = document.getElementById('fDateTime').value;
-    var dtError = document.getElementById('dtError');
+    var name = fName.value.trim();
+    var phone = fPhone.value.trim();
+    var service = fService.value;
+    var datetime = fDt.value;
 
-    dtError.classList.add('hidden');
-
-    if (!name) { showBanner('Укажите имя', 'err'); return; }
-    if (phone.length < 11) { showBanner('Укажите корректный телефон', 'err'); return; }
-    if (!dt) {
-      dtError.classList.remove('hidden');
+    if (name.length < 2) {
+      showBanner('Введите имя', 'err');
+      return;
+    }
+    if (phone.replace(/\D/g, '').length < 11) {
+      showBanner('Введите полный номер телефона', 'err');
+      return;
+    }
+    if (!datetime) {
       showBanner('Укажите дату и время', 'err');
       return;
     }
-
-    var selected = new Date(dt);
-    if (selected <= new Date()) {
-      showBanner('Прошедшее время недоступно', 'err');
+    if (new Date(datetime) <= new Date()) {
+      showBanner('Нельзя записаться на прошедшее время', 'err');
       return;
     }
+
+    btnSave.disabled = true;
+    btnSave.textContent = 'Сохраняем...';
 
     fetch('/api/appointments', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         name: name,
+        full_name: name,
         phone: phone,
         service: service,
-        datetime: dt
+        datetime: datetime
       })
     })
     .then(function (r) {
-      if (!r.ok) throw new Error();
-      return r.json().catch(function () { return {}; });
+      return r.json().catch(function () { return {}; }).then(function (data) {
+        return { ok: r.ok, data: data };
+      });
     })
-    .then(function () {
-      showBanner('Вы успешно записаны!', 'ok');
-      document.getElementById('fName').value = '';
-      document.getElementById('fPhone').value = '';
-      document.getElementById('fDateTime').value = '';
+    .then(function (res) {
+      if (!res.ok) {
+        showBanner((res.data && res.data.error) || 'Не удалось создать запись', 'err');
+        return;
+      }
+      showBanner('Запись успешно оформлена!', 'ok');
+      fSearch.value = phone;
+      formBook.reset();
+      setMinDt();
     })
     .catch(function () {
-      showBanner('Не удалось создать запись', 'err');
+      showBanner('Ошибка соединения с сервером', 'err');
+    })
+    .finally(function () {
+      btnSave.disabled = false;
+      btnSave.textContent = 'Записаться';
     });
-  }
+  });
 
-  // ========== МОИ ЗАПИСИ ==========
+  // Поиск записей
   function searchBookings() {
-    var phone = phoneToDigits(document.getElementById('fSearch').value);
-    if (phone.length < 11) {
-      showBanner('Введите корректный номер телефона', 'err');
+    hideBanner();
+    var phone = fSearch.value.trim();
+    if (phone.replace(/\D/g, '').length < 10) {
+      showBanner('Введите номер телефона', 'err');
       return;
     }
 
-    fetch('/api/appointments?phone=' + phone)
+    listMy.innerHTML = '<div class="empty">Загрузка...</div>';
+
+    fetch('/api/appointments?phone=' + encodeURIComponent(phone))
       .then(function (r) {
-        if (!r.ok) throw new Error();
-        return r.json();
+        return r.json().catch(function () { return []; }).then(function (data) {
+          return { ok: r.ok, data: data };
+        });
       })
-      .then(function (list) {
-        renderMyList(list || []);
+      .then(function (res) {
+        if (!res.ok) {
+          listMy.innerHTML = '<div class="empty">Не удалось загрузить записи</div>';
+          showBanner('Ошибка загрузки', 'err');
+          return;
+        }
+        var list = Array.isArray(res.data) ? res.data : (res.data.appointments || []);
+        renderList(list);
       })
       .catch(function () {
-        showBanner('Не удалось загрузить записи', 'err');
+        listMy.innerHTML = '<div class="empty">Ошибка соединения</div>';
+        showBanner('Ошибка соединения с сервером', 'err');
       });
   }
 
-  function renderMyList(list) {
-    var box = document.getElementById('myList');
+  function renderList(list) {
     if (!list.length) {
-      box.innerHTML = '<div class="empty">Записей не найдено</div>';
+      listMy.innerHTML = '<div class="empty">Записей не найдено</div>';
       return;
     }
 
-    box.innerHTML = list.map(function (a) {
-      var statusClass = a.status === 'cancelled' ? 'status-cancelled' : 'status-active';
-      var statusText = a.status === 'cancelled' ? 'Отменена' : 'Активна';
+    listMy.innerHTML = list.map(function (a) {
+      var status = (a.status || '').toLowerCase();
+      var isOff = status === 'cancelled' || status === 'canceled';
+      var dt = a.datetime || a.appointment_date || a.date || '';
+      var d = dt ? new Date(dt).toLocaleString('ru-RU', {
+        day: '2-digit', month: '2-digit', year: 'numeric',
+        hour: '2-digit', minute: '2-digit'
+      }) : '—';
+
       var actions = '';
-      if (a.status !== 'cancelled') {
-        actions = `
-          <div class="appointment-actions">
-            <button class="btn btn-warning" data-act="cancel" data-id="${a.id}">Отменить</button>
-            <button class="btn btn-danger" data-act="del" data-id="${a.id}">Удалить</button>
-          </div>`;
+      if (a.id) {
+        if (!isOff) {
+          actions += '<button type="button" class="btn btn-sm btn-cancel" data-act="cancel" data-id="' + a.id + '">Отменить</button> ';
+        }
+        actions += '<button type="button" class="btn btn-sm btn-delete" data-act="del" data-id="' + a.id + '">Удалить</button>';
       }
-      return `
-        <div class="appointment">
-          <div class="appointment-header">
-            <div class="appointment-service">${a.service}</div>
-            <span class="status ${statusClass}">${statusText}</span>
-          </div>
-          <div class="appointment-meta">
-            ${formatDate(a.datetime)}<br>
-            ${a.name} · ${formatPhoneDisplay(a.phone)}
-          </div>
-          ${actions}
-        </div>`;
+
+      return (
+        '<div class="appointment">' +
+          '<div class="appointment-header">' +
+            '<div class="appointment-service">' + (a.service || a.service_title || 'Услуга') + '</div>' +
+            '<span class="status ' + (isOff ? 'status-cancelled' : 'status-active') + '">' +
+              (isOff ? 'Отменена' : 'Активна') +
+            '</span>' +
+          '</div>' +
+          '<div class="appointment-meta">' +
+            d + '<br>' +
+            (a.name || a.full_name || '') + (a.phone ? ' · ' + a.phone : '') +
+          '</div>' +
+          (actions ? '<div class="appointment-actions">' + actions + '</div>' : '') +
+        '</div>'
+      );
     }).join('');
   }
 
-  // ========== КАБИНЕТ МАСТЕРА ==========
-  function loadAllAppointments() {
-    fetch('/api/appointments')
-      .then(function (r) {
-        if (!r.ok) throw new Error();
-        return r.json();
-      })
-      .then(function (list) {
-        renderMasterList(list || []);
-      })
-      .catch(function () {
-        showBanner('Не удалось загрузить записи', 'err');
-      });
-  }
+  btnFind.addEventListener('click', searchBookings);
 
-  function renderMasterList(list) {
-    var box = document.getElementById('masterList');
-    if (!list.length) {
-      box.innerHTML = '<div class="empty">Записей пока нет</div>';
-      return;
-    }
-
-    // Сортируем по дате
-    list.sort(function (a, b) {
-      return new Date(a.datetime) - new Date(b.datetime);
-    });
-
-    box.innerHTML = list.map(function (a) {
-      var statusClass = a.status === 'cancelled' ? 'status-cancelled' : 'status-active';
-      var statusText = a.status === 'cancelled' ? 'Отменена' : 'Активна';
-      var actions = '';
-      if (a.status !== 'cancelled') {
-        actions = `
-          <div class="appointment-actions">
-            <button class="btn btn-warning" data-act="cancel" data-id="${a.id}">Отменить</button>
-            <button class="btn btn-danger" data-act="del" data-id="${a.id}">Удалить</button>
-          </div>`;
-      }
-      return `
-        <div class="appointment">
-          <div class="appointment-header">
-            <div class="appointment-service">${a.service}</div>
-            <span class="status ${statusClass}">${statusText}</span>
-          </div>
-          <div class="appointment-meta">
-            <strong>${formatDate(a.datetime)}</strong><br>
-            ${a.name} · ${formatPhoneDisplay(a.phone)}
-          </div>
-          ${actions}
-        </div>`;
-    }).join('');
-  }
-
-  // ========== ОТМЕНА / УДАЛЕНИЕ ==========
-  document.addEventListener('click', function (e) {
+  // Отмена / Удаление
+  listMy.addEventListener('click', function (e) {
     var b = e.target.closest('button[data-act]');
     if (!b) return;
+
     var act = b.getAttribute('data-act');
     var id = b.getAttribute('data-id');
     if (!id) return;
@@ -517,9 +471,7 @@
         .then(function (ok) {
           if (!ok) { showBanner('Не удалось отменить запись', 'err'); return; }
           showBanner('Запись отменена', 'ok');
-          // обновляем оба списка
-          if (!document.getElementById('myPanel').classList.contains('hidden')) searchBookings();
-          if (!document.getElementById('masterView').classList.contains('hidden')) loadAllAppointments();
+          searchBookings();
         });
     } else if (act === 'del') {
       if (!confirm('Удалить запись?')) return;
@@ -528,47 +480,15 @@
         .then(function (ok) {
           if (!ok) { showBanner('Не удалось удалить запись', 'err'); return; }
           showBanner('Запись удалена', 'ok');
-          if (!document.getElementById('myPanel').classList.contains('hidden')) searchBookings();
-          if (!document.getElementById('masterView').classList.contains('hidden')) loadAllAppointments();
+          searchBookings();
         });
     }
   });
 
-  // ========== ФОРМАТИРОВАНИЕ ==========
-  function formatDate(k) {
-          if (!ok) { showBanner('Не удалось удалить запись', 'err'); return; }
-          showBanner('Запись удалена', 'ok');
-          if (!document.getElementById('myPanel').classList.contains('hidden')) searchBookings();
-          if (!document.getElementById('masterView').classList.contains('hidden')) loadAllAppointments();
-        });
-    }
-  });
-
-  // ========== ФОРМАТИРОВАНИЕ ==========
-  function formatDate(iso) {
-    if (!iso) return '';
-    var d = new Date(iso);
-    var day = String(d.getDate()).padStart(2, '0');
-    var month = String(d.getMonth() + 1).padStart(2, '0');
-    var year = d.getFullYear();
-    var h = String(d.getHours()).padStart(2, '0');
-    var m = String(d.getMinutes()).padStart(2, '0');
-    return day + '.' + month + '.' + year + ' ' + h + ':' + m;
-  }
-
-  function formatPhoneDisplay(digits) {
-    if (!digits) return '';
-    var x = digits.replace(/\D/g, '');
-    if (x.length === 11) {
-      return '+7 (' + x.slice(1,4) + ') ' + x.slice(4,7) + '-' + x.slice(7,9) + '-' + x.slice(9,11);
-    }
-    return digits;
-  }
-
-  // ========== ИНИЦИАЛИЗАЦИЯ ==========
-  formatPhone(document.getElementById('fPhone'));
-  formatPhone(document.getElementById('fSearch'));
+  formatPhone(fPhone);
+  formatPhone(fSearch);
   setMinDt();
+});
 </script>
 </body>
 </html>
