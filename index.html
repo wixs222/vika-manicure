@@ -218,18 +218,18 @@
       <div id="banner" class="banner"></div>
 
       <!-- Форма записи -->
-      <form id="formBook">
+      <form id="formBook" novalidate>
         <div class="form-group">
           <label>Ваше имя</label>
-          <input type="text" id="fName" placeholder="Анна" required>
+          <input type="text" id="fName" placeholder="Анна">
         </div>
         <div class="form-group">
           <label>Номер телефона</label>
-          <input type="tel" id="fPhone" placeholder="+7 (999) 999-99-99" required>
+          <input type="tel" id="fPhone" placeholder="+7 (999) 999-99-99">
         </div>
         <div class="form-group">
           <label>Услуга</label>
-          <select id="fService" required>
+          <select id="fService">
             <option value="Маникюр с покрытием — 1500 ₽">Маникюр с покрытием — 1500 ₽</option>
             <option value="Маникюр без покрытия — 1000 ₽">Маникюр без покрытия — 1000 ₽</option>
             <option value="Педикюр — 1800 ₽">Педикюр — 1800 ₽</option>
@@ -238,7 +238,7 @@
         </div>
         <div class="form-group">
           <label>Дата и время</label>
-          <input type="datetime-local" id="fDt" required>
+          <input type="datetime-local" id="fDt">
           <div class="hint">Прошедшее время недоступно</div>
         </div>
         <button type="submit" class="btn btn-primary" id="btnSave">Записаться</button>
@@ -282,15 +282,17 @@ document.addEventListener('DOMContentLoaded', function () {
     banner.className = 'banner';
   }
 
-  // Устанавливаем минимальную дату (текущее время + 2 минуты)
   function setMinDt() {
     var now = new Date();
-    now.setMinutes(now.getMinutes() + 2);
-    var local = new Date(now.getTime() - now.getTimezoneOffset() * 60000);
-    fDt.min = local.toISOString().slice(0, 16);
+    now.setMinutes(now.getMinutes() + 1);
+    var year = now.getFullYear();
+    var month = String(now.getMonth() + 1).padStart(2, '0');
+    var day = String(now.getDate()).padStart(2, '0');
+    var hours = String(now.getHours()).padStart(2, '0');
+    var minutes = String(now.getMinutes()).padStart(2, '0');
+    fDt.min = year + '-' + month + '-' + day + 'T' + hours + ':' + minutes;
   }
 
-  // Маска телефона
   function formatPhone(input) {
     input.addEventListener('input', function () {
       var d = input.value.replace(/\D/g, '');
@@ -307,7 +309,6 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  // Переключение вкладок
   function switchTab(name) {
     hideBanner();
     var isBook = name === 'book';
@@ -320,15 +321,17 @@ document.addEventListener('DOMContentLoaded', function () {
   tabBook.addEventListener('click', function () { switchTab('book'); });
   tabMy.addEventListener('click', function () { switchTab('my'); });
 
-  // ===== СОЗДАНИЕ ЗАПИСИ (исправленная проверка даты) =====
+  // ===== СОЗДАНИЕ ЗАПИСИ =====
   formBook.addEventListener('submit', function (e) {
     e.preventDefault();
     hideBanner();
 
-    var name     = fName.value.trim();
-    var phone    = fPhone.value.trim();
-    var service  = fService.value;
-    var datetime = fDt.value;   // формат: 2026-12-10T13:12
+    var name = fName.value.trim();
+    var phone = fPhone.value.trim();
+    var service = fService.value;
+    var datetime = fDt.value; // должно быть вида 2026-12-12T13:18
+
+    console.log('Значение даты:', datetime); // для проверки в консоли
 
     if (name.length < 2) {
       showBanner('Введите имя', 'err');
@@ -340,8 +343,7 @@ document.addEventListener('DOMContentLoaded', function () {
       return;
     }
 
-    // Надёжная проверка даты
-    if (!datetime || datetime.length < 12) {
+    if (!datetime) {
       showBanner('Укажите дату и время', 'err');
       fDt.focus();
       return;
@@ -349,11 +351,11 @@ document.addEventListener('DOMContentLoaded', function () {
 
     var selected = new Date(datetime);
     if (isNaN(selected.getTime())) {
-      showBanner('Некорректная дата', 'err');
+      showBanner('Некорректная дата и время', 'err');
       return;
     }
 
-    if (selected <= new Date()) {
+    if (selected.getTime() <= Date.now()) {
       showBanner('Нельзя записаться на прошедшее время', 'err');
       return;
     }
@@ -384,7 +386,7 @@ document.addEventListener('DOMContentLoaded', function () {
         return;
       }
       showBanner('Запись успешно оформлена!', 'ok');
-      fSearch.value = phone;   // сразу подставляем номер
+      fSearch.value = phone;
       formBook.reset();
       setMinDt();
     })
@@ -430,8 +432,7 @@ document.addEventListener('DOMContentLoaded', function () {
       });
   }
 
-  function renderList(list) {
-    if (!list.length) {
+  function renderList(list) {if (!list.length) {
       listMy.innerHTML = '<div class="empty">Записей не найдено</div>';
       return;
     }
@@ -503,7 +504,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   });
 
-  // Инициализация
+  // Старт
   formatPhone(fPhone);
   formatPhone(fSearch);
   setMinDt();
