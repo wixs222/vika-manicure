@@ -267,7 +267,7 @@ document.addEventListener('DOMContentLoaded', function () {
   var fDt       = document.getElementById('fDt');
   var fSearch   = document.getElementById('fSearch');
   var btnSave   = document.getElementById('btnSave');
-  var finalDatetime = rawDatetime + ":00"; 
+  var btnFind   = document.getElementById('btnFind');
   var listMy    = document.getElementById('listMy');
 
   function showBanner(text, type) {
@@ -326,7 +326,7 @@ document.addEventListener('DOMContentLoaded', function () {
     var name = fName.value.trim();
     var phone = fPhone.value.trim();
     var service = fService.value;
-    var rawDatetime = fDt.value;
+    var rawDatetime = fDt.value; 
 
     if (name.length < 2) {
       showBanner('Введите имя', 'err');
@@ -355,7 +355,8 @@ document.addEventListener('DOMContentLoaded', function () {
       return;
     }
 
-    var finalDatetime = selected.toISOString(); 
+    // ИСПРАВЛЕННЫЙ ФОРМАТ ДАТЫ (без Z и миллисекунд)
+    var finalDatetime = rawDatetime + ":00"; 
 
     btnSave.disabled = true;
     btnSave.textContent = 'Сохраняем...';
@@ -368,7 +369,7 @@ document.addEventListener('DOMContentLoaded', function () {
         full_name: name,
         phone: phone,
         service: service,
-        datetime: finalDatetime
+        datetime: finalDatetime 
       })
     })
     .then(function (r) {
