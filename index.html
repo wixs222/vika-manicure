@@ -52,13 +52,15 @@
       width: 100%;
     }
     .btn-primary:hover { background: #c2185b; }
-    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-primary:disabled { opacity: 0.65; cursor: not-allowed; }
     .btn-outline {
       background: white;
       border: 1px solid #ddd;
       color: #555;
       text-decoration: none;
       display: inline-block;
+      padding: 9px 14px;
+      font-size: 13px;
     }
     .btn-outline:hover { background: #f5f5f5; }
     .btn-sm {
@@ -256,19 +258,19 @@
 
 <script>
 document.addEventListener('DOMContentLoaded', function () {
-  var tabBook = document.getElementById('tabBook');
-  var tabMy = document.getElementById('tabMy');
-  var formBook = document.getElementById('formBook');
-  var panelMy = document.getElementById('panelMy');
-  var banner = document.getElementById('banner');
-  var fName = document.getElementById('fName');
-  var fPhone = document.getElementById('fPhone');
-  var fService = document.getElementById('fService');
-  var fDt = document.getElementById('fDt');
-  var fSearch = document.getElementById('fSearch');
-  var btnSave = document.getElementById('btnSave');
-  var btnFind = document.getElementById('btnFind');
-  var listMy = document.getElementById('listMy');
+  var tabBook   = document.getElementById('tabBook');
+  var tabMy     = document.getElementById('tabMy');
+  var formBook  = document.getElementById('formBook');
+  var panelMy   = document.getElementById('panelMy');
+  var banner    = document.getElementById('banner');
+  var fName     = document.getElementById('fName');
+  var fPhone    = document.getElementById('fPhone');
+  var fService  = document.getElementById('fService');
+  var fDt       = document.getElementById('fDt');
+  var fSearch   = document.getElementById('fSearch');
+  var btnSave   = document.getElementById('btnSave');
+  var btnFind   = document.getElementById('btnFind');
+  var listMy    = document.getElementById('listMy');
 
   function showBanner(text, type) {
     banner.textContent = text;
@@ -280,6 +282,7 @@ document.addEventListener('DOMContentLoaded', function () {
     banner.className = 'banner';
   }
 
+  // Устанавливаем минимальную дату (текущее время + 2 минуты)
   function setMinDt() {
     var now = new Date();
     now.setMinutes(now.getMinutes() + 2);
@@ -287,6 +290,7 @@ document.addEventListener('DOMContentLoaded', function () {
     fDt.min = local.toISOString().slice(0, 16);
   }
 
+  // Маска телефона
   function formatPhone(input) {
     input.addEventListener('input', function () {
       var d = input.value.replace(/\D/g, '');
@@ -303,6 +307,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
+  // Переключение вкладок
   function switchTab(name) {
     hideBanner();
     var isBook = name === 'book';
@@ -315,29 +320,40 @@ document.addEventListener('DOMContentLoaded', function () {
   tabBook.addEventListener('click', function () { switchTab('book'); });
   tabMy.addEventListener('click', function () { switchTab('my'); });
 
-  // Создание записи
+  // ===== СОЗДАНИЕ ЗАПИСИ (исправленная проверка даты) =====
   formBook.addEventListener('submit', function (e) {
     e.preventDefault();
     hideBanner();
 
-    var name = fName.value.trim();
-    var phone = fPhone.value.trim();
-    var service = fService.value;
-    var datetime = fDt.value;
+    var name     = fName.value.trim();
+    var phone    = fPhone.value.trim();
+    var service  = fService.value;
+    var datetime = fDt.value;   // формат: 2026-12-10T13:12
 
     if (name.length < 2) {
       showBanner('Введите имя', 'err');
       return;
     }
+
     if (phone.replace(/\D/g, '').length < 11) {
       showBanner('Введите полный номер телефона', 'err');
       return;
     }
-    if (!datetime) {
+
+    // Надёжная проверка даты
+    if (!datetime || datetime.length < 12) {
       showBanner('Укажите дату и время', 'err');
+      fDt.focus();
       return;
     }
-    if (new Date(datetime) <= new Date()) {
+
+    var selected = new Date(datetime);
+    if (isNaN(selected.getTime())) {
+      showBanner('Некорректная дата', 'err');
+      return;
+    }
+
+    if (selected <= new Date()) {
       showBanner('Нельзя записаться на прошедшее время', 'err');
       return;
     }
@@ -363,11 +379,12 @@ document.addEventListener('DOMContentLoaded', function () {
     })
     .then(function (res) {
       if (!res.ok) {
-        showBanner((res.data && res.data.error) || 'Не удалось создать запись', 'err');
+        var msg = (res.data && (res.data.error || res.data.message)) || 'Не удалось создать запись';
+        showBanner(msg, 'err');
         return;
       }
       showBanner('Запись успешно оформлена!', 'ok');
-      fSearch.value = phone;
+      fSearch.value = phone;   // сразу подставляем номер
       formBook.reset();
       setMinDt();
     })
@@ -380,10 +397,11 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
 
-  // Поиск записей
+  // ===== ПОИСК ЗАПИСЕЙ =====
   function searchBookings() {
     hideBanner();
     var phone = fSearch.value.trim();
+
     if (phone.replace(/\D/g, '').length < 10) {
       showBanner('Введите номер телефона', 'err');
       return;
@@ -455,13 +473,13 @@ document.addEventListener('DOMContentLoaded', function () {
 
   btnFind.addEventListener('click', searchBookings);
 
-  // Отмена / Удаление
+  // ===== ОТМЕНА / УДАЛЕНИЕ =====
   listMy.addEventListener('click', function (e) {
     var b = e.target.closest('button[data-act]');
     if (!b) return;
 
     var act = b.getAttribute('data-act');
-    var id = b.getAttribute('data-id');
+    var id  = b.getAttribute('data-id');
     if (!id) return;
 
     if (act === 'cancel') {
@@ -485,6 +503,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   });
 
+  // Инициализация
   formatPhone(fPhone);
   formatPhone(fSearch);
   setMinDt();
