@@ -7,48 +7,71 @@
     <link rel="stylesheet" href="style.css">
     <style>
         .master-card {
-            width: 480px !important;
-            max-width: 90vw;
+            width: 600px !important; /* Сделали карточку чуть шире для расписания */
+            max-width: 95vw;
         }
         #master-login h2, #master-dashboard h2 {
-            font-size: 24px;
-            margin-bottom: 15px;
+            font-size: 26px;
+            margin-bottom: 20px;
+            text-align: center;
         }
-        #master-login p {
-            font-size: 16px;
-        }
-        #master-login label {
-            font-size: 15px;
-        }
+        #master-login p { font-size: 16px; margin-bottom: 15px; text-align: center; }
+        #master-login label { display: block; margin-bottom: 5px; font-weight: bold; }
         #master-login input {
+            width: 100%;
             font-size: 16px;
-            padding: 10px;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            box-sizing: border-box;
         }
+        
         /* Стили для календаря записей */
         .date-group {
             margin-bottom: 20px;
             background: #fff5f8;
-            border-radius: 8px;
-            padding: 12px;
+            border-radius: 10px;
+            padding: 15px;
             border: 1px solid #f8bbd0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
         }
         .date-title {
-            font-size: 16px;
+            font-size: 18px;
             font-weight: bold;
             color: #c2185b;
-            margin-bottom: 8px;
+            margin-bottom: 12px;
             border-bottom: 2px solid #e91e63;
-            padding-bottom: 4px;
+            padding-bottom: 6px;
+        }
+        .booking-item {
+            background: #fff;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            border-left: 4px solid #e91e63;
+            font-size: 15px;
+            line-height: 1.6;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        .booking-item:last-child {
+            margin-bottom: 0;
         }
         .master-badge {
             display: inline-block;
-            background-color: #e91e63;
+            background-color: #4caf50;
             color: white;
-            padding: 2px 8px;
+            padding: 3px 8px;
             border-radius: 4px;
             font-size: 12px;
             font-weight: bold;
-            margin-top: 4px;
+            margin-top: 8px;
+        }
+        .empty-msg {
+            text-align: center;
+            color: #666;
+            font-style: italic;
+            margin-top: 20px;
         }
     </style>
 </head>
@@ -68,28 +91,28 @@
             <p>Введите пароль для доступа к записям:</p>
             <label for="master-pass">Пароль:</label>
             <input type="password" id="master-pass" placeholder="Пароль (1234)">
-            <button onclick="loginMaster()">Войти</button>
+            <button onclick="loginMaster()" style="width: 100%; background-color: #e91e63; color: white; border: none; padding: 12px; border-radius: 8px; font-size: 16px; cursor: pointer;">Войти</button>
         </div>
 
         <!-- Список записей (скрыт до ввода пароля) -->
         <div id="master-dashboard" class="hidden">
             <h2>Расписание записей</h2>
-            <button onclick="loadBookings()" class="secondary-btn">Обновить список</button>
+            <button onclick="loadBookings()" class="secondary-btn" style="width: 100%; margin-bottom: 20px; padding: 10px; cursor: pointer; border-radius: 8px; border: 1px solid #ccc; background: #f0f0f0;">Обновить список</button>
             
             <div id="bookings-list" class="bookings-container"></div>
             
-            <button onclick="logoutMaster()" class="logout-btn">Выйти</button>
+            <button onclick="logoutMaster()" class="logout-btn" style="width: 100%; margin-top: 20px; background-color: #f44336; color: white; border: none; padding: 12px; border-radius: 8px; font-size: 16px; cursor: pointer;">Выйти</button>
         </div>
     </div>
 
     <script>
-        // Авторизация мастера (пароль 1234)
+        // Авторизация мастера
         function loginMaster() {
             const pass = document.getElementById('master-pass').value;
             if (pass === '1234') {
                 document.getElementById('master-login').classList.add('hidden');
                 document.getElementById('master-dashboard').classList.remove('hidden');
-                loadBookings();
+                loadBookings(); // Загружаем данные при входе
             } else {
                 alert('Неверный пароль! (Подсказка: 1234)');
             }
@@ -99,54 +122,58 @@
             document.getElementById('master-login').classList.remove('hidden');
             document.getElementById('master-dashboard').classList.add('hidden');
             document.getElementById('master-pass').value = '';
+            document.getElementById('bookings-list').innerHTML = ''; // Очищаем при выходе
         }
 
-        // Загрузка и группировка записей по датам
-        function loadBookings() {
+        // Загрузка записей НАПРЯМУЮ ИЗ БАЗЫ (через API)
+        async function loadBookings() {
             const listDiv = document.getElementById('bookings-list');
-            let bookings = JSON.parse(localStorage.getItem('bookings')) || [];
+            listDiv.innerHTML = "<p style='text-align:center;'>Загрузка данных...</p>";
 
-            if (bookings.length === 0) {
-                listDiv.innerHTML = "<p style='margin-top: 15px;'>Пока нет ни одной записи.</p>";
-                return;
-            }
+            try {
+                // Делаем запрос к нашему серверу (server.js)
+                const response = await fetch('/api/appointments');
+                
+                if (!response.ok) throw new Error('Ошибка сети');
+                
+                const bookings = await response.json();
 
-            // Сортируем записи по дате и времени
-            bookings.sort((a, b) => new Date(a.datetime) - new Date(b.datetime));
-
-            // Группируем по дням
-            const grouped = {};
-            bookings.forEach(b => {
-                const datePart = b.datetime.split('T')[0];
-                if (!grouped[datePart]) {
-                    grouped[datePart] = [];
+                if (!bookings || bookings.length === 0) {
+                    listDiv.innerHTML = "<p class='empty-msg'>Пока нет ни одной записи.</p>";
+                    return;
                 }
-                grouped[datePart].push(b);
-            });
 
-            let html = "";
-            
-            for (const [dateStr, items] of Object.entries(grouped)) {
-                const options = { day: 'numeric', month: 'long', year: 'numeric', weekday: 'long' };
-                const formattedDate = new Date(dateStr).toLocaleDateString('ru-RU', options);
+                // Сортируем по дате
+                bookings.sort((a, b) => new Date(a.appointment_date) - new Date(b.appointment_date));
 
-                html += `<div class="date-group">
-                    <div class="date-title">📅 ${formattedDate}</div>`;
-
-                items.forEach(b => {
-                    const timeOnly = b.datetime.split('T')[1];
+                let html = "";
+                
+                bookings.forEach(b => {
+                    // Форматируем дату красиво
+                    const dateObj = new Date(b.appointment_date);
+                    const formattedDate = dateObj.toLocaleDateString('ru-RU', { 
+                        day: 'numeric', month: 'long', year: 'numeric' 
+                    });
                     
-                    html += `<div class="booking-item">
-                        ⏰ <b>${timeOnly}</b> — <b>${b.name}</b> (${b.phone})<br>
-                        💅 Услуга: ${b.service}<br>
-                        <span class="master-badge">Мастер: ${b.master}</span>
+                    // Обрезаем секунды у времени (15:00:00 -> 15:00)
+                    const timeOnly = b.appointment_time ? b.appointment_time.substring(0, 5) : '';
+
+                    html += `<div class="date-group">
+                        <div class="date-title">📅 ${formattedDate}</div>
+                        <div class="booking-item">
+                            ⏰ <b>${timeOnly}</b> — <b>${b.full_name || 'Клиент'}</b><br>
+                            📞 Телефон: ${b.phone || 'Не указан'}<br>
+                            💅 Услуга ID: ${b.service_id} <br>
+                            <span class="master-badge">${b.status === 'cancelled' ? 'Отменена' : 'Активна'}</span>
+                        </div>
                     </div>`;
                 });
 
-                html += `</div>`;
+                listDiv.innerHTML = html;
+            } catch (err) {
+                console.error('Ошибка:', err);
+                listDiv.innerHTML = "<p style='color: red; text-align:center;'>Ошибка загрузки данных. Убедитесь, что сервер (node server.js) запущен.</p>";
             }
-
-            listDiv.innerHTML = html;
         }
     </script>
 </body>
