@@ -3,177 +3,330 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Кабинет мастера</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Кабинет мастера | Календарь</title>
     <style>
+        /* Базовые стили с бежево-серым фоном */
+        body {
+            background-color: #e8e4df; /* Бежево-серый фон как на фото */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+        }
+
         .master-card {
-            width: 600px !important; /* Сделали карточку чуть шире для расписания */
-            max-width: 95vw;
+            width: 420px;
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 40px 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            position: relative;
         }
-        #master-login h2, #master-dashboard h2 {
-            font-size: 26px;
-            margin-bottom: 20px;
-            text-align: center;
+
+        /* Имитация скотча на верху */
+        .tape {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-2deg);
+            width: 100px;
+            height: 30px;
+            background: rgba(230, 230, 230, 0.8);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
         }
-        #master-login p { font-size: 16px; margin-bottom: 15px; text-align: center; }
-        #master-login label { display: block; margin-bottom: 5px; font-weight: bold; }
+
+        .top-link {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+        }
+        .top-link a { color: #666; text-decoration: none; font-size: 14px; }
+        .top-link a:hover { text-decoration: underline; }
+
+        /* Стили входа */
+        #master-login h2 { text-align: center; margin-bottom: 20px; color: #333; font-weight: 400; font-size: 22px; }
+        #master-login label { display: block; margin-bottom: 8px; color: #666; font-size: 14px; }
         #master-login input {
-            width: 100%;
-            font-size: 16px;
-            padding: 12px;
-            margin-bottom: 15px;
-            border: 1px solid #ccc;
-            border-radius: 8px;
-            box-sizing: border-box;
+            width: 100%; padding: 12px; margin-bottom: 20px;
+            border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; font-size: 16px;
+            outline: none;
         }
+        #master-login input:focus { border-color: #333; }
         
-        /* Стили для календаря записей */
-        .date-group {
-            margin-bottom: 20px;
-            background: #fff5f8;
-            border-radius: 10px;
-            padding: 15px;
-            border: 1px solid #f8bbd0;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        button {
+            width: 100%; padding: 12px; border: none; border-radius: 6px;
+            font-size: 15px; cursor: pointer; background: #333; color: white;
+            transition: background 0.3s;
         }
-        .date-title {
-            font-size: 18px;
-            font-weight: bold;
-            color: #c2185b;
-            margin-bottom: 12px;
-            border-bottom: 2px solid #e91e63;
-            padding-bottom: 6px;
+        button:hover { background: #000; }
+
+        /* --- СТИЛИ КАЛЕНДАРЯ --- */
+        .month-title {
+            font-family: 'Brush Script MT', cursive, sans-serif; /* Рукописный шрифт */
+            font-size: 42px;
+            text-align: center;
+            text-transform: uppercase;
+            color: #222;
+            margin-bottom: 25px;
+            letter-spacing: 2px;
         }
-        .booking-item {
-            background: #fff;
-            padding: 12px;
-            border-radius: 8px;
-            margin-bottom: 10px;
-            border-left: 4px solid #e91e63;
-            font-size: 15px;
-            line-height: 1.6;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 5px;
+            text-align: center;
+            margin-bottom: 25px;
         }
-        .booking-item:last-child {
-            margin-bottom: 0;
-        }
-        .master-badge {
-            display: inline-block;
-            background-color: #4caf50;
-            color: white;
-            padding: 3px 8px;
-            border-radius: 4px;
+
+        .weekday {
             font-size: 12px;
             font-weight: bold;
-            margin-top: 8px;
+            color: #333;
+            margin-bottom: 10px;
         }
-        .empty-msg {
-            text-align: center;
-            color: #666;
-            font-style: italic;
-            margin-top: 20px;
+
+        .day {
+            font-size: 15px;
+            color: #333;
+            padding: 8px 0;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: background 0.2s;
+            position: relative;
         }
+
+        .day.empty { cursor: default; }
+        
+        /* День с записями (выделяется темной точкой) */
+        .day.has-booking {
+            font-weight: bold;
+        }
+        .day.has-booking::after {
+            content: '';
+            position: absolute;
+            bottom: 2px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 4px;
+            background-color: #333; /* Темно-серый цвет */
+            border-radius: 50%;
+        }
+
+        .day:hover:not(.empty) { background: #f0f0f0; }
+        .day.today { border: 2px solid #333; color: #333; font-weight: bold; }
+
+        /* Список записей под календарем */
+        .bookings-list {
+            margin-top: 15px;
+            border-top: 1px solid #eee;
+            padding-top: 15px;
+            max-height: 250px;
+            overflow-y: auto;
+        }
+        .booking-item {
+            background: #f9f9f9;
+            border-left: 3px solid #333;
+            padding: 12px;
+            margin-bottom: 10px;
+            font-size: 14px;
+            border-radius: 4px;
+        }
+        .booking-time { font-weight: bold; margin-right: 10px; font-size: 15px; }
+        .empty-text { text-align: center; color: #999; font-size: 14px; margin-top: 10px; }
+        
+        .hidden { display: none !important; }
     </style>
 </head>
 <body>
 
-    <!-- Ссылка назад на сайт -->
     <div class="top-link">
-        <a href="index.html">← На главную (Запись)</a>
+        <a href="index.html">← На главную</a>
     </div>
 
-    <!-- Карточка кабинета мастера -->
-    <div class="card master-card">
+    <div class="master-card">
+        <div class="tape"></div> <!-- Декоративный скотч -->
         
-        <!-- Форма входа (пароль: 1234) -->
+        <!-- Форма входа -->
         <div id="master-login">
-            <h2>Кабинет мастера</h2>
-            <p>Введите пароль для доступа к записям:</p>
+            <h2>Вход для мастера</h2>
             <label for="master-pass">Пароль:</label>
-            <input type="password" id="master-pass" placeholder="Пароль (1234)">
-            <button onclick="loginMaster()" style="width: 100%; background-color: #e91e63; color: white; border: none; padding: 12px; border-radius: 8px; font-size: 16px; cursor: pointer;">Войти</button>
+            <input type="password" id="master-pass" placeholder="Введите пароль (1234)" onkeypress="if(event.key === 'Enter') loginMaster()">
+            <button onclick="loginMaster()">Войти</button>
         </div>
 
-        <!-- Список записей (скрыт до ввода пароля) -->
+        <!-- Календарь -->
         <div id="master-dashboard" class="hidden">
-            <h2>Расписание записей</h2>
-            <button onclick="loadBookings()" class="secondary-btn" style="width: 100%; margin-bottom: 20px; padding: 10px; cursor: pointer; border-radius: 8px; border: 1px solid #ccc; background: #f0f0f0;">Обновить список</button>
+            <div id="current-month-title" class="month-title">МЕСЯЦ</div>
             
-            <div id="bookings-list" class="bookings-container"></div>
+            <div class="calendar-grid" id="calendar-grid">
+                <!-- Дни недели (Пн-Вс) -->
+                <div class="weekday">П</div>
+                <div class="weekday">В</div>
+                <div class="weekday">С</div>
+                <div class="weekday">Ч</div>
+                <div class="weekday">П</div>
+                <div class="weekday">С</div>
+                <div class="weekday">В</div>
+            </div>
+
+            <div class="bookings-list" id="bookings-list">
+                <!-- Сюда выведутся записи -->
+            </div>
             
-            <button onclick="logoutMaster()" class="logout-btn" style="width: 100%; margin-top: 20px; background-color: #f44336; color: white; border: none; padding: 12px; border-radius: 8px; font-size: 16px; cursor: pointer;">Выйти</button>
+            <button onclick="logoutMaster()" style="margin-top: 15px; background: #ddd; color: #333;">Выйти</button>
         </div>
     </div>
 
     <script>
-        // Авторизация мастера
+        let allBookings = [];
+
+        // Вход
         function loginMaster() {
             const pass = document.getElementById('master-pass').value;
             if (pass === '1234') {
                 document.getElementById('master-login').classList.add('hidden');
                 document.getElementById('master-dashboard').classList.remove('hidden');
-                loadBookings(); // Загружаем данные при входе
+                loadBookings();
             } else {
                 alert('Неверный пароль! (Подсказка: 1234)');
             }
         }
 
+        // Выход
         function logoutMaster() {
             document.getElementById('master-login').classList.remove('hidden');
             document.getElementById('master-dashboard').classList.add('hidden');
             document.getElementById('master-pass').value = '';
-            document.getElementById('bookings-list').innerHTML = ''; // Очищаем при выходе
         }
 
-        // Загрузка записей НАПРЯМУЮ ИЗ БАЗЫ (через API)
+        // Загрузка данных с сервера (Node.js + PostgreSQL)
         async function loadBookings() {
             const listDiv = document.getElementById('bookings-list');
-            listDiv.innerHTML = "<p style='text-align:center;'>Загрузка данных...</p>";
+            listDiv.innerHTML = "<div class='empty-text'>Загрузка данных...</div>";
 
             try {
-                // Делаем запрос к нашему серверу (server.js)
                 const response = await fetch('/api/appointments');
+                if (!response.ok) throw new Error('Сервер не отвечает');
                 
-                if (!response.ok) throw new Error('Ошибка сети');
-                
-                const bookings = await response.json();
+                allBookings = await response.json();
 
-                if (!bookings || bookings.length === 0) {
-                    listDiv.innerHTML = "<p class='empty-msg'>Пока нет ни одной записи.</p>";
-                    return;
-                }
+                // 1. Рисуем календарь (расставляем точки)
+                drawCalendar();
+                // 2. Выводим все записи списком внизу
+                renderBookingsList(); 
 
-                // Сортируем по дате
-                bookings.sort((a, b) => new Date(a.appointment_date) - new Date(b.appointment_date));
-
-                let html = "";
-                
-                bookings.forEach(b => {
-                    // Форматируем дату красиво
-                    const dateObj = new Date(b.appointment_date);
-                    const formattedDate = dateObj.toLocaleDateString('ru-RU', { 
-                        day: 'numeric', month: 'long', year: 'numeric' 
-                    });
-                    
-                    // Обрезаем секунды у времени (15:00:00 -> 15:00)
-                    const timeOnly = b.appointment_time ? b.appointment_time.substring(0, 5) : '';
-
-                    html += `<div class="date-group">
-                        <div class="date-title">📅 ${formattedDate}</div>
-                        <div class="booking-item">
-                            ⏰ <b>${timeOnly}</b> — <b>${b.full_name || 'Клиент'}</b><br>
-                            📞 Телефон: ${b.phone || 'Не указан'}<br>
-                            💅 Услуга ID: ${b.service_id} <br>
-                            <span class="master-badge">${b.status === 'cancelled' ? 'Отменена' : 'Активна'}</span>
-                        </div>
-                    </div>`;
-                });
-
-                listDiv.innerHTML = html;
             } catch (err) {
                 console.error('Ошибка:', err);
-                listDiv.innerHTML = "<p style='color: red; text-align:center;'>Ошибка загрузки данных. Убедитесь, что сервер (node server.js) запущен.</p>";
+                listDiv.innerHTML = "<div class='empty-text' style='color:red;'>Ошибка связи с сервером. Запущен ли node server.js?</div>";
             }
+        }
+
+        // Отрисовка сетки календаря
+        function drawCalendar() {
+            const grid = document.getElementById('calendar-grid');
+            
+            // Очищаем старые числа (оставляем только 7 дней недели)
+            while (grid.children.length > 7) {
+                grid.removeChild(grid.lastChild);
+            }
+
+            const now = new Date();
+            const year = now.getFullYear();
+            const month = now.getMonth(); // 0-11
+
+            // Название месяца
+            const monthNames = ["ЯНВАРЬ", "ФЕВРАЛЬ", "МАРТ", "АПРЕЛЬ", "МАЙ", "ИЮНЬ", "ИЮЛЬ", "АВГУСТ", "СЕНТЯБРЬ", "ОКТЯБРЬ", "НОЯБРЬ", "ДЕКАБРЬ"];
+            document.getElementById('current-month-title').innerText = monthNames[month];
+
+            // Первый день месяца (0 - Вс, 1 - Пн...)
+            let firstDay = new Date(year, month, 1).getDay();
+            // Переделываем под формат Пн-Вс
+            firstDay = firstDay === 0 ? 6 : firstDay - 1;
+
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+            // Добавляем пустые ячейки до первого числа
+            for (let i = 0; i < firstDay; i++) {
+                const emptyDiv = document.createElement('div');
+                emptyDiv.className = 'day empty';
+                grid.appendChild(emptyDiv);
+            }
+
+            // Заполняем числа
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dayDiv = document.createElement('div');
+                dayDiv.className = 'day';
+                dayDiv.innerText = day;
+
+                // Форматируем дату в YYYY-MM-DD для сравнения
+                const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+
+                // Проверяем, есть ли записи на этот день в базе
+                const hasBooking = allBookings.some(b => {
+                    if (!b.appointment_date) return false;
+                    // Отрезаем время, если оно пришло в формате ISO
+                    const bDate = b.appointment_date.split('T')[0]; 
+                    return bDate === dateStr;
+                });
+
+                if (hasBooking) dayDiv.classList.add('has-booking');
+                if (day === now.getDate()) dayDiv.classList.add('today');
+
+                // Клик по дню показывает записи только за этот день
+                dayDiv.onclick = () => renderBookingsList(dateStr);
+                
+                grid.appendChild(dayDiv);
+            }
+        }
+
+        // Вывод списка записей
+        function renderBookingsList(filterDate = null) {
+            const listDiv = document.getElementById('bookings-list');
+            let filtered = allBookings;
+            
+            // Если выбран конкретный день
+            if (filterDate) {
+                filtered = allBookings.filter(b => {
+                    const bDate = b.appointment_date ? b.appointment_date.split('T')[0] : '';
+                    return bDate === filterDate;
+                });
+                listDiv.innerHTML = `<h3 style="font-size:15px; margin-bottom:10px; text-align:center;">Записи на ${filterDate.split('-').reverse().join('.')}</h3>`;
+            } else {
+                listDiv.innerHTML = `<h3 style="font-size:15px; margin-bottom:10px; text-align:center;">Все записи</h3>`;
+            }
+
+            if (filtered.length === 0) {
+                listDiv.innerHTML += "<div class='empty-text'>Нет записей</div>";
+                return;
+            }
+
+            // Сортируем по времени
+            filtered.sort((a, b) => {
+                const timeA = a.appointment_time || '';
+                const timeB = b.appointment_time || '';
+                return timeA.localeCompare(timeB);
+            });
+
+            let html = "";
+            filtered.forEach(b => {
+                // Обрезаем секунды
+                const timeOnly = b.appointment_time ? b.appointment_time.substring(0, 5) : '';
+                // Форматируем дату для вывода в списке (ДД.ММ)
+                const dateDisplay = b.appointment_date ? b.appointment_date.split('T')[0].split('-').reverse().slice(0,2).join('.') : '';
+
+                html += `<div class="booking-item">
+                    <span class="booking-time">${dateDisplay} в ${timeOnly}</span>
+                    <b>${b.full_name || 'Клиент'}</b><br>
+                    <span style="color:#666; font-size:13px;">${b.phone || 'Без телефона'}</span>
+                </div>`;
+            });
+            
+            listDiv.innerHTML += html;
         }
     </script>
 </body>
